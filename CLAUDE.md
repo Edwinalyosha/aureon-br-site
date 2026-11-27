@@ -26,11 +26,15 @@ section and `lib/constants.ts` win.
 - **Plans (monthly, no setup fees), source of truth `PRICING_TIERS` in `lib/constants.ts`:**
   - Catch $99, 150 min — **the only plan on sale.** AI answers missed/after-hours calls via forwarding on
     the shop's current number; summary + transcript email; callback list; monthly report.
-  - Presence $249, 300 min — coming soon (needs Aureon Phone on Google Play).
-  - Pipeline $449, 600 min — coming soon, version 1.1 (needs Tekmetric sync; the Steer replacement).
-  - Momentum $799, 1,000 min — coming soon, max 3 shops.
+  - Pipeline $349, 600 min — coming soon (needs Tekmetric sync; the Steer replacement).
+  - Momentum $799, 1,000 min — coming soon, limited places.
+  - **New lineup (Edwin, 2026-11-26), staged per `hive/handoffs/2026-11-26-ABRG-pricing-lineup.md`:**
+    Line $30, Line + AI $99 (replaces Catch at Stage 2, when AUDB's digest says "Line + AI live in Stripe"),
+    Pipeline $349, Momentum $799. Presence is removed (Stage 1 done 2026-11-27). The Aureon Phone app
+    (Android only) belongs to Line, never to Catch. Don't link app.aureonnbridge.com/signup until Stage 3.
+    The AI does not take the caller's vehicle.
   A plan flips `status` to "available" only when the piece it depends on works. Never use "Most Popular".
-  Old tiers (Starter…Enterprise; Presence $299/Pipeline $499/Momentum $849) are retired.
+  Old tiers (Starter…Enterprise; Presence; Pipeline $449/$499; Momentum $849) are retired.
 - **Trial (Edwin, 2026-11-13):** 7 days of Catch, 60 minutes, **no card**, for shops Edwin cold-calls. It
   lives on `/trial` (public) and `/for-shops` only. Inbound visitors get a free consultation first, so the
   site-wide buttons point at `/contact`. Higher plans: 30-day money-back when launched.

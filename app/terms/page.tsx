@@ -25,7 +25,7 @@ export default function TermsPage() {
           <Section title="2. Payment Terms">
             There is no setup fee. Plans are billed monthly in advance, on the same
             calendar date each month. Each plan includes a monthly allowance of call
-            minutes (Catch 150, Presence 300, Pipeline 600, Momentum 1,000); minutes beyond the
+            minutes (Catch 150, Pipeline 600, Momentum 1,000); minutes beyond the
             allowance are billed at ${OVERAGE_PER_MINUTE.toFixed(2)} per minute in the
             following invoice. Invoices unpaid after 14 days are subject to service
             suspension. All prices are in USD. Rates for existing clients rise at
@@ -33,7 +33,7 @@ export default function TermsPage() {
           </Section>
 
           <Section title="3. Service Agreement and Exit Terms">
-            Service is month-to-month with no long-term contract. Catch, Presence and
+            Service is month-to-month with no long-term contract. Catch and
             Pipeline clients may cancel with 30 days&apos; written notice; Momentum
             clients with 60 days&apos; written notice. No early-termination
             penalties apply. Final month prorated if applicable.

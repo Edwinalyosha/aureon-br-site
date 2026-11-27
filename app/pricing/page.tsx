@@ -12,13 +12,13 @@ import { ParticleField } from "@/components/ui/ParticleField";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Catch answers your missed calls on your current number for $99/month. No setup fees, month-to-month. Presence, Pipeline and Momentum are coming soon.",
+    "Catch answers your missed calls on your current number for $99/month. No setup fees, month-to-month. Pipeline and Momentum are coming soon.",
 };
 
 const FAQ = [
   {
     q: "What can I buy today?",
-    a: "Catch. It answers the calls you miss on the number you already have, emails you a summary and transcript of each one, and keeps a callback list. Presence, Pipeline and Momentum go on sale as each one is ready. Their prices are shown so you know where you can go next.",
+    a: "Catch. It answers the calls you miss on the number you already have, emails you a summary and transcript of each one, and keeps a callback list. Pipeline and Momentum go on sale as each one is ready. Their prices are shown so you know where you can go next.",
   },
   {
     q: "What happens on the free consultation?",
@@ -80,7 +80,7 @@ export default function PricingPage() {
       <section className="relative bg-cream overflow-hidden">
         <ParticleField id="particles-pricing-page" />
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PRICING_TIERS.map((tier, i) => (
               <FadeUp key={tier.id} delay={i * 80}>
                 <div className="h-full hover:-translate-y-1.5 transition-transform duration-200">

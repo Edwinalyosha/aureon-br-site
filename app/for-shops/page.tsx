@@ -31,7 +31,7 @@ const SUMMARY = [
     title: "What I set up",
     points: [
       "An AI that answers only the calls you don't pick up",
-      "Takes name, number, vehicle and what's wrong",
+      "Takes name, number and what's wrong",
       "Emails you a summary and transcript after every call",
       "Keeps a callback list so nobody gets forgotten",
     ],

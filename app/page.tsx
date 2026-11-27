@@ -25,7 +25,7 @@ import { PRICING_TIERS, CTA, DEMO_PHONE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Aureon Bridge | AI Receptionist for Auto Repair Shops",
   description:
-    "Catch answers the calls your shop misses, on the number you already have. The AI takes the customer's name, number, vehicle and reason and emails you a summary. $99/month, no setup fees.",
+    "Catch answers the calls your shop misses, on the number you already have. The AI takes the customer's name, number and reason and emails you a summary. $99/month, no setup fees.",
   openGraph: {
     title: "Aureon Bridge | Never lose a missed call",
     description:
@@ -73,7 +73,7 @@ function HeroSection() {
           >
             Catch puts an AI receptionist on the shop number you already have.
             When nobody can pick up, it answers, takes the customer&apos;s name,
-            number, vehicle and what&apos;s wrong, and emails you the summary.
+            number and what&apos;s wrong, and emails you the summary.
             $99 a month.
           </p>
           <div
@@ -167,7 +167,7 @@ function HowItWorksSection() {
     {
       number: "02",
       title: "The AI answers what you can't",
-      body: "When a call isn't picked up, the AI answers, takes the caller's name, number, vehicle and reason, and tells them the shop will call back.",
+      body: "When a call isn't picked up, the AI answers, takes the caller's name, number and reason, and tells them the shop will call back.",
     },
     {
       number: "03",
@@ -248,7 +248,7 @@ function ServicesSection() {
     {
       icon: <Mail size={22} />,
       title: "Call Summaries & Transcripts",
-      body: "Who called, their number, their vehicle and what they need, in your inbox after every call.",
+      body: "Who called, their number and what they need, in your inbox after every call.",
       plan: "Catch",
       soon: false,
     },
@@ -262,8 +262,8 @@ function ServicesSection() {
     {
       icon: <Smartphone size={22} />,
       title: "Aureon Phone App",
-      body: "Your business line rings on your cell. Answer from anywhere and call back from the shop number.",
-      plan: "Presence",
+      body: "Your business line rings on your cell (Android). Answer from anywhere and call back from the shop number.",
+      plan: "Our new Line plan",
       soon: true,
     },
     {
@@ -466,7 +466,7 @@ function PricingSection() {
           </p>
         </FadeUp>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {PRICING_TIERS.map((tier, i) => (
             <FadeUp key={tier.id} delay={i * 80}>
               <TiltCard className="relative h-full shadow-sm hover:shadow-lg transition-shadow duration-300">

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const INCLUDED = [
   "An AI receptionist that answers the calls you miss, day or night",
   "Works on your current number, through call forwarding",
-  "Takes each caller's name, number, vehicle and reason",
+  "Takes each caller's name, number and reason",
   "A summary and transcript in your inbox after every call",
   "A callback list of everyone waiting to hear back",
 ];
