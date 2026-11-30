@@ -3,7 +3,6 @@ import {
   Phone,
   BarChart3,
   Smartphone,
-  CalendarCheck,
   BellRing,
   Star,
   Mail,
@@ -18,9 +17,10 @@ import { FadeUp } from "@/components/ui/FadeUp";
 import { CTA } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "AI Phone Answering for Auto Repair Shops | Aureon Bridge" },
   description:
-    "An AI receptionist for auto repair shops that answers your missed calls on your current number, from $99/month. Coming next: the Aureon Phone app, service reminders, reviews and marketing done for you.",
+    "An AI receptionist answers the calls your auto shop misses, on your current number, from $99/month. Reminders, reviews and marketing coming next.",
+  alternates: { canonical: "/services" },
 };
 
 // Ordered by plan. "tier" names the cheapest plan that includes the service; only Catch is on sale today.
@@ -32,7 +32,7 @@ const SERVICES = [
     headline: "The calls you can't get to still get answered.",
     body: [
       "When everyone's busy with a customer or under a car, the phone rings out. Most callers don't leave a voicemail. They call the next shop.",
-      "The AI answers only the calls you don't pick up, on the number you already have. It takes the caller's name, number, vehicle and reason, tells them the shop will call back, and emails you a summary.",
+      "The AI answers only the calls you don't pick up, on the number you already have. It takes the caller's name, number and reason, tells them the shop will call back, and emails you a summary.",
     ],
     gets: [
       "Missed and after-hours calls answered, day or night",
@@ -73,23 +73,7 @@ const SERVICES = [
       "Call back from the business number",
       "Texting from the business number, once carrier registration is approved",
     ],
-    tier: "Presence and above · coming soon (Android first)",
-  },
-  {
-    icon: <CalendarCheck size={26} />,
-    tag: "BOOKING",
-    title: "Booking by Phone and Chat",
-    headline: "Customers book themselves.",
-    body: [
-      "Callers and website visitors can pick a time without waiting for someone at the counter. The appointment lands on your calendar.",
-      "Call summaries go to your technician as well as you, so they know what's coming in.",
-    ],
-    gets: [
-      "Booking through the AI on the phone",
-      "Booking through a chat assistant on your website",
-      "Call summaries sent to your technician",
-    ],
-    tier: "Presence and above · coming soon",
+    tier: "Coming with our new Line plan · Android",
   },
   {
     icon: <BellRing size={26} />,

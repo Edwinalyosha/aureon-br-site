@@ -11,7 +11,9 @@ export const FOOTER_NAV: NavItem[] = [
   { label: "How It Works",  href: "/#how-it-works" },
   { label: "Pricing",       href: "/pricing" },
   { label: "Custom Builds", href: "/custom" },
+  { label: "After-Hours Answering", href: "/after-hours-answering" },
   { label: "For Shops",     href: "/for-shops" },
+  { label: "Blog",          href: "/blog" },
   { label: "Forwarding Setup", href: "/forwarding" },
   { label: "Contact",       href: "/contact" },
 ];
@@ -82,17 +84,17 @@ export const CONTACT = {
 // The "Call our AI receptionist" section stays hidden while this is null.
 export const DEMO_PHONE: { display: string; href: string } | null = null;
 
-// Trial: 7 days of Catch, no card, for shops Edwin cold-calls (Edwin, 2026-11-13). It lives on
-// /trial and /for-shops (the cold-call follow-up page) only. Inbound visitors get a free
-// consultation first, so the site-wide buttons below point at /contact, not /trial.
-export const TRIAL = {
-  days: 7,
-  minutes: 60,
-  plan: "Catch",
-  headline: "Free 7-day trial of Catch. Up to 60 minutes of calls, no credit card.",
-  finePrint:
-    "Your AI answers on your current number through call forwarding. After 60 minutes, calls go back to your phone or voicemail. At the end, keep Catch at $99/month or we switch your forwarding back.",
-  cta: { label: "Start a free 7-day trial", href: "/trial" },
+// Founding offer for shops Edwin cold-calls (Edwin, 2026-11-30; hive/handoffs/2026-11-30-ABRG-founding-offer.md).
+// Replaces the 7-day no-card trial. Card first on AUDB's sign-up page, which counts the 10 places and shows
+// "all taken" + the regular price when they're gone, so the site never counts. Lives on /for-shops only
+// (/trial redirects there). Inbound visitors still get a free consultation first (CTA below).
+export const FOUNDING_OFFER = {
+  plan: "Line + AI",
+  monthly: 79,
+  places: 10,
+  refundDays: 30,
+  href: "https://app.aureonnbridge.com/signup?offer=founding",
+  cta: "Claim a founding spot",
 };
 
 // The contact form (primary) lands the lead in admin → Prospects; the calendar (secondary) is for
@@ -133,8 +135,10 @@ export const PRICING_TERMS = [
 ];
 
 // Low to high: Catch is the plan on sale today; each step up adds a bigger job.
+// Lineup approved by Edwin 2026-11-26 (hive/handoffs/2026-11-26-ABRG-pricing-lineup.md), Stage 1:
+// Presence is gone; Catch becomes "Line + AI" at Stage 2, when AUDB says it's live in Stripe.
 // A plan moves from "coming-soon" to "available" only when the piece it depends on works:
-//   Presence → Aureon Phone on Google Play · Pipeline → Tekmetric sync · Momentum → after Pipeline.
+//   Pipeline → Tekmetric sync · Momentum → after Pipeline.
 export const PRICING_TIERS: PricingTier[] = [
   {
     id: "catch",
@@ -149,7 +153,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Keeps your number and your phone. When you can't pick up, the AI answers and tells you who called and why.",
     features: [
       "AI answers missed and after-hours calls on your current number",
-      "Takes the caller's name, number, vehicle and reason",
+      "Takes the caller's name, number and reason, and can note the vehicle when set up for your shop",
       "Summary and transcript emailed after every call",
       "Callback list in your dashboard",
       "Monthly missed-call report",
@@ -157,43 +161,24 @@ export const PRICING_TIERS: PricingTier[] = [
     highlighted: true,
   },
   {
-    id: "presence",
-    name: "Presence",
-    tagline: "Your business phone, with the AI built in.",
-    monthly: 249,
-    includedMinutes: 300,
-    status: "coming-soon",
-    availability: "Coming soon · Android app",
-    noticeDays: 30,
-    description:
-      "Everything in Catch, plus your business line rings in the Aureon Phone app, so you answer and call back from your business number anywhere.",
-    features: [
-      "Everything in Catch",
-      "Aureon Phone app: your business line on your cell",
-      "Call customers back from your business number",
-      "Your calls and the AI's in one history",
-      "Booking by phone and website chat",
-      "Call summaries sent to your technician",
-    ],
-  },
-  {
     id: "pipeline",
     name: "Pipeline",
     tagline: "Bring customers back. Runs itself.",
-    monthly: 449,
+    monthly: 349,
     includedMinutes: 600,
     status: "coming-soon",
     availability: "Coming soon · Tekmetric shops first",
     noticeDays: 30,
     description:
-      "Everything in Presence, plus reminders, reviews and campaigns that go out on their own. You approve with one tap.",
+      "Everything in Catch, plus your business line in the Aureon Phone app and reminders, reviews and campaigns that go out on their own.",
     features: [
-      "Everything in Presence",
-      "Syncs with your shop management system",
-      "Service reminders by date and mileage",
-      "Review requests after each repair, reply drafts you approve",
-      "Follow-up with price shoppers who asked for it",
-      "2 text and email campaigns a month, written for you",
+      "Everything in Catch",
+      "Aureon Phone app (Android): your business line on your cell",
+      "Texting with customers from your business number, once carrier registration is approved",
+      "Syncs with your shop management system: customer details in texts and on the ring screen",
+      "Appointment and service-due reminders",
+      "Review requests after each repair",
+      "2 campaigns a month, written for you",
     ],
   },
   {
@@ -203,13 +188,13 @@ export const PRICING_TIERS: PricingTier[] = [
     monthly: 799,
     includedMinutes: 1000,
     status: "coming-soon",
-    availability: "Coming soon · Limited to 3 shops",
+    availability: "Coming soon · Limited places",
     noticeDays: 60,
     description:
-      "Everything in Pipeline, plus hands-on marketing from someone who knows your shop.",
+      "Everything in Pipeline, plus people who do the follow-up and marketing for you.",
     features: [
       "Everything in Pipeline",
-      "Personal phone follow-up on up to 15 pricing inquiries a month",
+      "Follow-up calls to your customers, made for you",
       "Google Ads management and social media posts",
       "4 campaigns a month",
       "Monthly call with you",

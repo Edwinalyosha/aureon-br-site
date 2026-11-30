@@ -37,11 +37,11 @@ const michroma = Michroma({
 export const metadata: Metadata = {
   metadataBase: new URL("https://aureonnbridge.com"),
   title: {
-    default: "Aureon Bridge — AI Automation for Independent Businesses",
+    default: "Aureon Bridge | AI Receptionist for Auto Repair Shops",
     template: "%s | Aureon Bridge",
   },
   description:
-    "Aureon Bridge builds custom AI automation systems for independent businesses. Booking, follow-up, reviews, and reporting — integrated and automated.",
+    "An AI receptionist that answers the calls your auto repair shop misses, on your current number, and emails you who called and why. $99/month.",
   openGraph: {
     title: "Aureon Bridge — Bridge the Gap. Automate the Rest.",
     description:
@@ -84,12 +84,12 @@ export default function RootLayout({
               }),
               openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-14:00"],
               description:
-                "Custom AI automation agency for independent businesses. Booking, follow-up, reviews, and operational dashboards — integrated into one system.",
+                "AI receptionist for independent auto repair shops: answers missed and after-hours calls on the shop's current number and emails the owner a summary and transcript.",
               areaServed: {
                 "@type": "AdministrativeArea",
                 name: "Washington, D.C. Metropolitan Area",
               },
-              serviceType: "AI Automation Services",
+              serviceType: "AI phone answering service",
             }),
           }}
         />
