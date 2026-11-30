@@ -11,7 +11,9 @@ export const FOOTER_NAV: NavItem[] = [
   { label: "How It Works",  href: "/#how-it-works" },
   { label: "Pricing",       href: "/pricing" },
   { label: "Custom Builds", href: "/custom" },
+  { label: "After-Hours Answering", href: "/after-hours-answering" },
   { label: "For Shops",     href: "/for-shops" },
+  { label: "Blog",          href: "/blog" },
   { label: "Forwarding Setup", href: "/forwarding" },
   { label: "Contact",       href: "/contact" },
 ];
@@ -82,17 +84,17 @@ export const CONTACT = {
 // The "Call our AI receptionist" section stays hidden while this is null.
 export const DEMO_PHONE: { display: string; href: string } | null = null;
 
-// Trial: 7 days of Catch, no card, for shops Edwin cold-calls (Edwin, 2026-11-13). It lives on
-// /trial and /for-shops (the cold-call follow-up page) only. Inbound visitors get a free
-// consultation first, so the site-wide buttons below point at /contact, not /trial.
-export const TRIAL = {
-  days: 7,
-  minutes: 60,
-  plan: "Catch",
-  headline: "Free 7-day trial of Catch. Up to 60 minutes of calls, no credit card.",
-  finePrint:
-    "Your AI answers on your current number through call forwarding. After 60 minutes, calls go back to your phone or voicemail. At the end, keep Catch at $99/month or we switch your forwarding back.",
-  cta: { label: "Start a free 7-day trial", href: "/trial" },
+// Founding offer for shops Edwin cold-calls (Edwin, 2026-11-30; hive/handoffs/2026-11-30-ABRG-founding-offer.md).
+// Replaces the 7-day no-card trial. Card first on AUDB's sign-up page, which counts the 10 places and shows
+// "all taken" + the regular price when they're gone, so the site never counts. Lives on /for-shops only
+// (/trial redirects there). Inbound visitors still get a free consultation first (CTA below).
+export const FOUNDING_OFFER = {
+  plan: "Line + AI",
+  monthly: 79,
+  places: 10,
+  refundDays: 30,
+  href: "https://app.aureonnbridge.com/signup?offer=founding",
+  cta: "Claim a founding spot",
 };
 
 // The contact form (primary) lands the lead in admin → Prospects; the calendar (secondary) is for
@@ -151,7 +153,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Keeps your number and your phone. When you can't pick up, the AI answers and tells you who called and why.",
     features: [
       "AI answers missed and after-hours calls on your current number",
-      "Takes the caller's name, number and reason",
+      "Takes the caller's name, number and reason, and can note the vehicle when set up for your shop",
       "Summary and transcript emailed after every call",
       "Callback list in your dashboard",
       "Monthly missed-call report",

@@ -17,9 +17,10 @@ import { FadeUp } from "@/components/ui/FadeUp";
 import { CTA } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: { absolute: "AI Phone Answering for Auto Repair Shops | Aureon Bridge" },
   description:
-    "An AI receptionist for auto repair shops that answers your missed calls on your current number, from $99/month. Coming next: the Aureon Phone app, service reminders, reviews and marketing done for you.",
+    "An AI receptionist answers the calls your auto shop misses, on your current number, from $99/month. Reminders, reviews and marketing coming next.",
+  alternates: { canonical: "/services" },
 };
 
 // Ordered by plan. "tier" names the cheapest plan that includes the service; only Catch is on sale today.

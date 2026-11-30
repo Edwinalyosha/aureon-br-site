@@ -6,12 +6,15 @@ import { CalloutBlock } from "@/components/ui/CalloutBlock";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
 import { ParticleField } from "@/components/ui/ParticleField";
-import { CONTACT, CTA, TRIAL } from "@/lib/constants";
+import { CONTACT, CTA, FOUNDING_OFFER } from "@/lib/constants";
 
+// The cold-call follow-up page. Sells the founding offer (card first, on AUDB's sign-up page).
+// Search visitors land on /after-hours-answering instead, which leads with a free consultation.
 export const metadata: Metadata = {
   title: "AI Receptionist for Auto Repair Shops",
   description:
-    "An AI receptionist for independent auto repair shops. Answers the calls you miss on your current number and emails you a summary. $99/month, free for 7 days.",
+    "Your shop's line on your phone, with an AI receptionist for the calls you miss. Founding price $79/month for the first 10 shops, 30-day refund.",
+  alternates: { canonical: "/for-shops" },
   robots: { index: true, follow: true },
 };
 
@@ -30,9 +33,9 @@ const SUMMARY = [
     icon: <Wrench size={22} />,
     title: "What I set up",
     points: [
-      "An AI that answers only the calls you don't pick up",
-      "Takes name, number and what's wrong",
-      "Emails you a summary and transcript after every call",
+      "Your business line rings on your phone (Aureon Phone app, Android)",
+      "When nobody picks up, the AI answers and takes name, number and what's wrong",
+      "Emails you a summary and transcript after every AI call",
       "Keeps a callback list so nobody gets forgotten",
     ],
   },
@@ -40,10 +43,10 @@ const SUMMARY = [
     icon: <DollarSign size={22} />,
     title: "What it costs",
     points: [
-      "$99 a month. No setup fee",
-      `Free for ${TRIAL.days} days, no credit card`,
-      "Keeps your number and your phones",
-      "Month-to-month, 30 days' notice to cancel",
+      `$${FOUNDING_OFFER.monthly} a month, locked in for as long as you stay`,
+      `Founding price for the first ${FOUNDING_OFFER.places} shops only`,
+      "No setup fee. Set up the same day",
+      `Not happy in the first ${FOUNDING_OFFER.refundDays} days? Full refund`,
     ],
   },
 ];
@@ -66,10 +69,11 @@ export default function ForShopsPage() {
               className="hero-anim text-base sm:text-lg text-cream/80 leading-relaxed mb-8"
               style={{ animationDelay: "150ms" }}
             >
-              I set up an AI receptionist for auto repair shops. When nobody can
-              get to the phone, it answers on your current number, takes the
-              customer&apos;s details and emails you a summary. It&apos;s $99 a
-              month, and you can try it free for a week.
+              I put your shop&apos;s line on your phone, with an AI receptionist
+              behind it. When nobody can get to the phone, the AI answers, takes
+              the customer&apos;s details and emails you a summary. The first{" "}
+              {FOUNDING_OFFER.places} shops get it for ${FOUNDING_OFFER.monthly} a
+              month, locked in.
             </p>
             <a
               href="#the-short-version"
@@ -90,7 +94,7 @@ export default function ForShopsPage() {
           <FadeUp>
             <SectionLabel>The 60-Second Version</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-10 max-w-xl">
-              Your phones stay the same. The missed calls stop getting lost.
+              Your customers call the same number. The missed calls stop getting lost.
             </h2>
           </FadeUp>
 
@@ -115,9 +119,9 @@ export default function ForShopsPage() {
 
           <FadeUp delay={240}>
             <p className="text-sm text-grey max-w-2xl">
-              Setup takes about 20 minutes. We turn on forwarding for unanswered
-              calls and make a test call together. To stop it, switch the
-              forwarding back.
+              Set up the same day: your business number, the Aureon Phone app
+              (Android, in testing on Google Play) and the AI receptionist. You
+              can keep the number customers already have by forwarding it.
             </p>
           </FadeUp>
         </div>
@@ -153,36 +157,37 @@ export default function ForShopsPage() {
 
       <DiagonalDivider from="#FAF7F0" to="#1A1A2E" flip />
 
-      {/* ── Section 4: Single CTA ────────────────────────────────────────── */}
-      <section className="bg-navy">
+      {/* ── Section 4: Founding offer ────────────────────────────────────── */}
+      <section id="founding" className="bg-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <FadeUp>
-            <SectionLabel light>Next Step</SectionLabel>
+            <SectionLabel light>Founding Offer</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4 max-w-xl">
-              Ready to show your owner?
+              ${FOUNDING_OFFER.monthly} a month, for the first {FOUNDING_OFFER.places} shops.
             </h2>
             <p className="text-cream/70 text-base leading-relaxed mb-10 max-w-xl">
-              Start the free {TRIAL.days}-day trial on your shop&apos;s number, or
-              book a call and we&apos;ll walk through it together.
+              {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month, locked in for as
+              long as you stay. Sign up with a card and we set you up the same day.
+              Not happy in the first {FOUNDING_OFFER.refundDays} days? You get a full
+              refund. Want to show your owner first? Book a call and we&apos;ll walk
+              through it together.
             </p>
           </FadeUp>
 
           <FadeUp delay={100}>
             <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href={TRIAL.cta.href}
+              <a
+                href={FOUNDING_OFFER.href}
                 className="inline-flex items-center gap-2 bg-gold hover:bg-goldlight text-white text-sm font-semibold px-8 py-4 transition-colors"
               >
-                {TRIAL.cta.label} →
-              </Link>
-              <a
-                href={CONTACT.calendarUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {FOUNDING_OFFER.cta} →
+              </a>
+              <Link
+                href={CTA.primary.href}
                 className="inline-flex items-center gap-2 border border-gold text-gold hover:bg-gold hover:text-white text-sm font-semibold px-8 py-4 transition-colors"
               >
-                Book a call →
-              </a>
+                {CTA.primary.label} →
+              </Link>
             </div>
           </FadeUp>
 
@@ -192,7 +197,7 @@ export default function ForShopsPage() {
               <a href={CONTACT.phoneHref} className="text-cream/60 hover:text-cream underline">
                 {CONTACT.phoneDisplay}
               </a>
-              . Month-to-month, and you keep your data no matter what.
+              . Renews monthly; cancel any time in Billing. You keep your data no matter what.
             </p>
           </FadeUp>
         </div>

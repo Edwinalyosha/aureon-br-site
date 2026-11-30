@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OVERAGE_PER_MINUTE, TRIAL } from "@/lib/constants";
+import { FOUNDING_OFFER, OVERAGE_PER_MINUTE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms of Service for Aureon Bridge LLC.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
@@ -12,7 +13,7 @@ export default function TermsPage() {
     <div className="bg-white min-h-[70dvh]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 md:py-28">
         <h1 className="text-3xl font-bold text-navy mb-2">Terms of Service</h1>
-        <p className="text-xs text-grey mb-10">Last updated: November 14, 2026</p>
+        <p className="text-xs text-grey mb-10">Last updated: November 30, 2026</p>
 
 
         <div className="space-y-8 text-grey">
@@ -40,10 +41,14 @@ export default function TermsPage() {
           </Section>
 
 
-          <Section title="4. Free Trial">
-            The free trial lasts {TRIAL.days} days, includes {TRIAL.plan} features and
-            up to {TRIAL.minutes} minutes of calls, and requires no payment
-            details. {TRIAL.finePrint} No charge is made unless you choose a plan.
+          <Section title="4. Founding Offer">
+            The founding offer is open to the first {FOUNDING_OFFER.places} businesses that sign
+            up through it. It gives you {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month
+            for as long as your subscription stays active. It is paid by card when you sign up and
+            renews automatically each month until you cancel. You can cancel at any time from the
+            Billing page in your dashboard. If you ask within {FOUNDING_OFFER.refundDays} days of
+            your first payment, we refund that payment in full. If the subscription ends, the
+            founding price ends with it.
           </Section>
 
           <Section title="5. What You Own">

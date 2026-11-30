@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy Policy for Aureon Bridge LLC.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
@@ -10,7 +11,17 @@ export default function PrivacyPage() {
     <div className="bg-white min-h-[70dvh]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 md:py-28">
         <h1 className="text-3xl font-bold text-navy mb-2">Privacy Policy</h1>
-        <p className="text-xs text-grey mb-10">Last updated: November 14, 2026</p>
+        <p className="text-xs text-grey mb-6">Last updated: November 30, 2026</p>
+        <div className="border-l-4 border-gold bg-cream px-5 py-4 mb-10">
+          <p className="text-sm text-grey leading-relaxed">
+            This policy covers visitors to aureonnbridge.com. Using the Aureon Phone app or the
+            Aureon dashboard? See the{" "}
+            <a href="https://app.aureonnbridge.com/privacy" className="text-gold hover:text-goldlight">
+              app privacy policy
+            </a>
+            .
+          </p>
+        </div>
 
 
         <div className="prose prose-sm max-w-none space-y-8 text-grey">

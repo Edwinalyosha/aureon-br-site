@@ -15,6 +15,7 @@ const careFrom = `$${CUSTOM_BUILDS.careFrom}`;
 export const metadata: Metadata = {
   title: "Custom AI Builds",
   description: `Website assistants, voice agents and automations built around how your shop already works. Fixed price, builds from ${buildFrom}, care plans from ${careFrom}/month.`,
+  alternates: { canonical: "/custom" },
 };
 
 const BUILDS = [

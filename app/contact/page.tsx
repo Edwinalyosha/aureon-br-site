@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Book a Free Consultation",
   description:
     "Tell us about your shop and we'll call you within one business day to set up a free 30-minute consultation. No commitment.",
+  alternates: { canonical: "/contact" },
 };
 
 const CALL_TOPICS = [

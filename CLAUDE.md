@@ -17,7 +17,7 @@ STEP 4 → Read peers/hive-config.md + resolve digests via HIVE.md (reads_from: 
 STEP 5 → Report: phase, next 3 tasks, active blockers, relevant peer patterns
 ```
 
-## Current State — READ THIS FIRST (updated 2026-11-05)
+## Current State — READ THIS FIRST (updated 2026-11-30)
 Parts of this file below were written at initial planning and are stale. Where they conflict, this
 section and `lib/constants.ts` win.
 
@@ -31,13 +31,20 @@ section and `lib/constants.ts` win.
   - **New lineup (Edwin, 2026-11-26), staged per `hive/handoffs/2026-11-26-ABRG-pricing-lineup.md`:**
     Line $30, Line + AI $99 (replaces Catch at Stage 2, when AUDB's digest says "Line + AI live in Stripe"),
     Pipeline $349, Momentum $799. Presence is removed (Stage 1 done 2026-11-27). The Aureon Phone app
-    (Android only) belongs to Line, never to Catch. Don't link app.aureonnbridge.com/signup until Stage 3.
-    The AI does not take the caller's vehicle.
+    (Android only) belongs to Line, never to Catch. Don't link app.aureonnbridge.com/signup until Stage 3
+    (exception: the founding link below).
+    Vehicle (Edwin, 2026-11-30): the AI takes name, number and reason; it **can** note the vehicle when set up
+    for the shop. Say "can", never "always".
   A plan flips `status` to "available" only when the piece it depends on works. Never use "Most Popular".
   Old tiers (Starter…Enterprise; Presence; Pipeline $449/$499; Momentum $849) are retired.
-- **Trial (Edwin, 2026-11-13):** 7 days of Catch, 60 minutes, **no card**, for shops Edwin cold-calls. It
-  lives on `/trial` (public) and `/for-shops` only. Inbound visitors get a free consultation first, so the
-  site-wide buttons point at `/contact`. Higher plans: 30-day money-back when launched.
+- **Founding offer (Edwin, 2026-11-30) replaced the no-card trial:** Line + AI $79/month locked in, first 10
+  businesses, card first, 30-day full refund → `FOUNDING_OFFER.href` (app.aureonnbridge.com/signup?offer=founding;
+  AUDB counts places). Lives on `/for-shops` (cold-call page) only; `/trial` 308s there; terms §4.
+  Inbound visitors get a free consultation first, so site-wide buttons point at `/contact`.
+- **Search (RANK):** `/after-hours-answering` is the inbound money page RANK's articles link to. `/blog` and
+  `/blog/[slug]` render RANK's feed (`lib/content-feed.ts`, copied unchanged from the kit); slugs under /blog
+  belong to RANK. Every indexable page sets `alternates.canonical`; sitemap dates are fixed per page
+  (bump them in the commit that changes the page).
 - **Morgatech:** don't name it (owner's permission not confirmed, AGRW 2026-11-13). Say "running live at a
   Maryland independent shop" / "our first auto repair client". No star rating or reviews as an Aureon result.
 - **Terms:** billed monthly in advance, month-to-month; cancel with 30 days' notice (60 for Momentum);
@@ -57,8 +64,9 @@ section and `lib/constants.ts` win.
   - Owner dashboard — dashboard.aureonnbridge.com (repo `scripe ai/aureon`): calls, transcripts,
     leads, billing (Stripe), admin onboarding.
   - **Aureon Phone** — Android app (repo `scripe ai/aureon-phone`): business line rings on owner's
-    phone, unanswered → AI; Calls, Callbacks, Keypad, Messages, Settings. Not yet on Play Store
-    (waits on D-U-N-S). Not yet on the website.
+    phone, unanswered → AI; Calls, Callbacks, Keypad, Messages, Settings. Google Play closed testing
+    (2026-11-29), open testing next: say "Android, in testing on Google Play" — never "publicly available",
+    "on iPhone" or "part of Catch". No Play badge until Edwin says it's public. Never publish (667) 297-3927.
   - Claims allowed: AI-answered calls get a summary + transcript. NOT allowed: call recordings/playback
     (not built), "transcripts of every call" (owner-answered calls aren't transcribed), sending texts
     (blocked on A2P 10DLC).

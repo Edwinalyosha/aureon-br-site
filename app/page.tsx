@@ -23,9 +23,10 @@ import { PricingCard } from "@/components/ui/PricingCard";
 import { PRICING_TIERS, CTA, DEMO_PHONE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Aureon Bridge | AI Receptionist for Auto Repair Shops",
+  title: { absolute: "AI Receptionist & After-Hours Answering for Auto Shops" },
   description:
-    "Catch answers the calls your shop misses, on the number you already have. The AI takes the customer's name, number and reason and emails you a summary. $99/month, no setup fees.",
+    "An AI receptionist answers the calls your auto shop misses, on your current number, and emails you who called and why. $99/month, no setup fees.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Aureon Bridge | Never lose a missed call",
     description:
@@ -134,8 +135,16 @@ function ProblemSection() {
             Up to 1 in 5 calls to auto shops go unanswered.
           </h2>
           <p className="text-grey text-base leading-relaxed mb-14 max-w-2xl">
-            That&apos;s from call-tracking data across auto service businesses
-            (Marchex). At a busy independent shop it&apos;s easy to see why: the
+            That&apos;s from{" "}
+            <a
+              href="https://www.marchex.com/up-to-21-percent-of-automotive-service-customer-calls-go-unanswered-creating-significant-revenue-leakage/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:text-goldlight underline"
+            >
+              Marchex&apos;s call-tracking data
+            </a>{" "}
+            across auto service businesses. At a busy independent shop it&apos;s easy to see why: the
             people who could answer the phone are the same people doing the work.
           </p>
         </FadeUp>
@@ -172,7 +181,7 @@ function HowItWorksSection() {
     {
       number: "03",
       title: "You get the summary",
-      body: "A summary and the full transcript land in your inbox after every call, and the caller goes on your callback list.",
+      body: "A summary and the full transcript land in your inbox after every AI call, and anyone waiting to hear back goes on your callback list.",
     },
     {
       number: "04",

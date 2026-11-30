@@ -6,14 +6,52 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
-import { PRICING_TIERS, PRICING_TERMS, OVERAGE_PER_MINUTE, CTA, CUSTOM_BUILDS } from "@/lib/constants";
+import { PRICING_TIERS, PRICING_TERMS, OVERAGE_PER_MINUTE, CTA, CUSTOM_BUILDS, SITE_URL } from "@/lib/constants";
 import { ParticleField } from "@/components/ui/ParticleField";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: { absolute: "Answering Service Pricing: $99/month | Aureon Bridge" },
   description:
     "Catch answers your missed calls on your current number for $99/month. No setup fees, month-to-month. Pipeline and Momentum are coming soon.",
+  alternates: { canonical: "/pricing" },
 };
+
+// Structured data: only plans on sale get an Offer; the FAQ below is mirrored as FAQPage.
+function pricingSchemas(): object[] {
+  const onSale = PRICING_TIERS.filter((t) => t.status === "available");
+  return [
+    ...onSale.map((t) => ({
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${t.name}: AI receptionist for auto repair shops`,
+      serviceType: "AI phone answering service",
+      description: t.description,
+      provider: { "@type": "ProfessionalService", name: "Aureon Bridge", url: SITE_URL },
+      areaServed: { "@type": "Country", name: "United States" },
+      offers: {
+        "@type": "Offer",
+        price: t.monthly,
+        priceCurrency: "USD",
+        url: `${SITE_URL}/pricing`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: t.monthly,
+          priceCurrency: "USD",
+          unitText: "MONTH",
+        },
+      },
+    })),
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+}
 
 const FAQ = [
   {
@@ -53,6 +91,13 @@ const FAQ = [
 export default function PricingPage() {
   return (
     <>
+      {pricingSchemas().map((s, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(s).replace(/</g, "\\u003c") }}
+        />
+      ))}
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <section className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
