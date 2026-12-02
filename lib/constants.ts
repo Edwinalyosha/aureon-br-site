@@ -80,9 +80,24 @@ export const CONTACT = {
   calendarUrl: "https://cal.com/edwin-ssekyondwa-pfuhrv/30min",
 };
 
-// TODO: set once the demo line is live, e.g. { display: "(240) 555-0100", href: "tel:+12405550100" }.
-// The "Call our AI receptionist" section stays hidden while this is null.
-export const DEMO_PHONE: { display: string; href: string } | null = null;
+// Public demo line (AUDB "demo line SAFE", 2026-12-02; hive/handoffs/2026-12-02-ABRG-demo-number-go.md).
+// Answers as "Ridgebrand Auto", an invented shop; up to 3 minutes a call. Missouri area code: never call it a
+// Maryland number. It never quotes prices, so don't suggest asking for one. No Spanish mention until AUDB says so.
+// Never use (240) 660-4547 or (667) 297-3927 here. Set to null to hide the "Hear it yourself" sections.
+export const DEMO_PHONE: { display: string; href: string; shopName: string; maxMinutes: number } | null = {
+  display: "(417) 228-4039",
+  href: "tel:+14172284039",
+  shopName: "Ridgebrand Auto",
+  maxMinutes: 3,
+};
+
+// Aureon Phone app (Android) is in Google Play open testing (hive/handoffs/2026-12-02-ABRG-phone-app-in-testing.md).
+// Say "early access" or "in testing"; never "on the Play Store", no Play badge, no "Get it on Google Play".
+// When APHN/Edwin say it's public: swap url for the store page and add the badge (2026-11-26 handoff, Part B).
+export const PHONE_APP = {
+  status: "early access",
+  url: "https://play.google.com/apps/testing/com.aureonbridge.phone",
+};
 
 // Founding offer for shops Edwin cold-calls (Edwin, 2026-11-30; hive/handoffs/2026-11-30-ABRG-founding-offer.md).
 // Replaces the 7-day no-card trial. Card first on AUDB's sign-up page, which counts the 10 places and shows

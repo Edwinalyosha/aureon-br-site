@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, PhoneMissed, Wrench, DollarSign } from "lucide-react";
+import { DemoLineSection } from "@/components/features/DemoLine";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CalloutBlock } from "@/components/ui/CalloutBlock";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
 import { ParticleField } from "@/components/ui/ParticleField";
-import { CONTACT, CTA, FOUNDING_OFFER } from "@/lib/constants";
+import { CONTACT, CTA, DEMO_PHONE, FOUNDING_OFFER, PHONE_APP } from "@/lib/constants";
 
-// The cold-call follow-up page. Sells the founding offer (card first, on AUDB's sign-up page).
+// The page every outreach points to: cold calls, voicemails, texts and cold email (AGRW, 2026-12-01).
+// Sells the founding offer (card first, on AUDB's sign-up page). On a phone, the problem, the offer and both
+// buttons must show without scrolling.
 // Search visitors land on /after-hours-answering instead, which leads with a free consultation.
 export const metadata: Metadata = {
   title: "AI Receptionist for Auto Repair Shops",
@@ -33,7 +36,7 @@ const SUMMARY = [
     icon: <Wrench size={22} />,
     title: "What I set up",
     points: [
-      "Your business line rings on your phone (Aureon Phone app, Android)",
+      `Your business line rings on your phone (Aureon Phone app, Android, ${PHONE_APP.status})`,
       "When nobody picks up, the AI answers and takes name, number and what's wrong",
       "Emails you a summary and transcript after every AI call",
       "Keeps a callback list so nobody gets forgotten",
@@ -51,36 +54,126 @@ const SUMMARY = [
   },
 ];
 
+// What happens after you sign up. Only what works today: no texting, no iPhone app, no booking into shop software.
+const STEPS = [
+  {
+    title: "Claim your spot",
+    body: "Sign up with a card. It takes a few minutes and holds your founding price.",
+  },
+  {
+    title: "Your number",
+    body: "Pick a new business number, or keep the one customers already have and forward it to us.",
+  },
+  {
+    title: "The AI answers in your shop's name",
+    body: "When nobody picks up, or after you close, it answers with your hours and services and takes the caller's name, number and what they need. Set up the same day.",
+  },
+  {
+    title: "You get the message",
+    body: "A summary and transcript of every AI-answered call by email and in the Aureon Phone app, plus a callback list so nobody gets forgotten.",
+  },
+];
+
+// Objections Edwin hears on calls (aureon growth/playbooks/call-sheet.html, page 2).
+const FAQ: { q: string; a: React.ReactNode }[] = [
+  {
+    q: "We answer all our calls.",
+    a: "Even at lunch, after close, on a Saturday, or when you're on another line? It only picks up the calls nobody gets to. If you really do answer everything, it never has to, and the 30-day refund covers you.",
+  },
+  {
+    q: "Customers hate talking to robots.",
+    a: (
+      <>
+        Most callers who get voicemail don&apos;t leave a message. They hang up and call the next
+        shop. This only answers when nobody else can, and it gets their details so you can call
+        back.
+        {DEMO_PHONE && (
+          <>
+            {" "}Call{" "}
+            <a href={DEMO_PHONE.href} className="text-gold font-semibold underline">
+              {DEMO_PHONE.display}
+            </a>{" "}
+            and judge it yourself.
+          </>
+        )}
+      </>
+    ),
+  },
+  {
+    q: "I already have voicemail-to-text.",
+    a: "Voicemail only works when the caller leaves one, and many don't. The AI asks for their name, number and why they called, then emails you a summary and transcript right away.",
+  },
+  {
+    q: "I'm on iPhone.",
+    a: "The Aureon Phone app is Android only for now. On iPhone you still get a summary of every AI-answered call by email, and your callback list in the browser.",
+  },
+  {
+    q: "Why does Google Play say the app is in testing?",
+    a: (
+      <>
+        We&apos;re in early access while we finish Google&apos;s review. It&apos;s the same app, and
+        you&apos;ll get updates automatically when it&apos;s public. Open{" "}
+        <a href={PHONE_APP.url} className="text-gold font-semibold underline" rel="noopener">
+          the early access link
+        </a>{" "}
+        on your Android phone, tap &ldquo;Become a tester&rdquo;, then download it.
+      </>
+    ),
+  },
+];
+
 export default function ForShopsPage() {
   return (
     <>
-      {/* ── Section 1: Hero ──────────────────────────────────────────────── */}
+      {/* ── Section 1: Hero: problem, offer, both buttons above the fold on a phone ── */}
       <section className="relative bg-navy text-white overflow-hidden">
         <ParticleField />
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 md:py-24">
           <div className="max-w-2xl">
-            <h1
-              className="hero-anim text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5"
+            <p
+              className="hero-anim text-xs sm:text-sm text-goldlight mb-3"
               style={{ animationDelay: "0ms" }}
             >
-              Thanks for taking my call. Here&apos;s what I meant.
+              Got my call, voicemail or email? Here&apos;s what I meant.
+            </p>
+            <h1
+              className="hero-anim text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4"
+              style={{ animationDelay: "80ms" }}
+            >
+              Calls you miss while everyone&apos;s in the bays go to the next shop.
             </h1>
             <p
-              className="hero-anim text-base sm:text-lg text-cream/80 leading-relaxed mb-8"
+              className="hero-anim text-base sm:text-lg text-cream/80 leading-relaxed mb-6"
               style={{ animationDelay: "150ms" }}
             >
-              I put your shop&apos;s line on your phone, with an AI receptionist
-              behind it. When nobody can get to the phone, the AI answers, takes
-              the customer&apos;s details and emails you a summary. The first{" "}
-              {FOUNDING_OFFER.places} shops get it for ${FOUNDING_OFFER.monthly} a
-              month, locked in.
+              When nobody can get to the phone, or after you close, an AI receptionist
+              answers in your shop&apos;s name and emails you who called and what they
+              need. Founding offer: ${FOUNDING_OFFER.monthly} a month, locked in, for the
+              first {FOUNDING_OFFER.places} shops. {FOUNDING_OFFER.refundDays}-day full refund.
             </p>
+            <div
+              className="hero-anim flex flex-col sm:flex-row gap-3 mb-6"
+              style={{ animationDelay: "220ms" }}
+            >
+              <a
+                href={FOUNDING_OFFER.href}
+                className="inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldlight text-white text-sm font-semibold px-8 py-4 transition-colors"
+              >
+                {FOUNDING_OFFER.cta} →
+              </a>
+              <Link
+                href={CTA.primary.href}
+                className="inline-flex items-center justify-center gap-2 border border-gold text-goldlight hover:bg-gold hover:text-white text-sm font-semibold px-8 py-4 transition-colors"
+              >
+                {CTA.primary.label} →
+              </Link>
+            </div>
             <a
-              href="#the-short-version"
+              href={DEMO_PHONE ? "#hear-it" : "#the-short-version"}
               className="hero-anim inline-flex items-center gap-2 text-sm font-medium text-cream/70 hover:text-cream transition-colors"
               style={{ animationDelay: "280ms" }}
             >
-              See the 60-second version <ArrowDown size={15} />
+              {DEMO_PHONE ? "Hear it answer a call first" : "See the 60-second version"} <ArrowDown size={15} />
             </a>
           </div>
         </div>
@@ -88,7 +181,10 @@ export default function ForShopsPage() {
 
       <DiagonalDivider from="#1A1A2E" to="#ffffff" />
 
-      {/* ── Section 2: The 60-second version ─────────────────────────────── */}
+      {/* ── Section 2: Hear it yourself (demo line) ──────────────────────── */}
+      <DemoLineSection />
+
+      {/* ── Section 3: The 60-second version ─────────────────────────────── */}
       <section id="the-short-version" className="bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <FadeUp>
@@ -119,9 +215,14 @@ export default function ForShopsPage() {
 
           <FadeUp delay={240}>
             <p className="text-sm text-grey max-w-2xl">
-              Set up the same day: your business number, the Aureon Phone app
-              (Android, in testing on Google Play) and the AI receptionist. You
-              can keep the number customers already have by forwarding it.
+              Set up the same day: your business number, the Aureon Phone app and the
+              AI receptionist. You can keep the number customers already have by
+              forwarding it. The app for Android is in early access on Google Play:{" "}
+              <a href={PHONE_APP.url} className="text-gold font-semibold underline" rel="noopener">
+                get it here
+              </a>{" "}
+              (tap &ldquo;Become a tester&rdquo;, then download it). On iPhone, you get the
+              summaries by email and the callback list in your browser.
             </p>
           </FadeUp>
         </div>
@@ -129,9 +230,29 @@ export default function ForShopsPage() {
 
       <DiagonalDivider from="#ffffff" to="#FAF7F0" flip />
 
-      {/* ── Section 3: One proof point ───────────────────────────────────── */}
+      {/* ── Section 4: What happens after you sign up + one proof point ──── */}
       <section className="bg-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <FadeUp>
+            <SectionLabel>After You Sign Up</SectionLabel>
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-8 max-w-xl">
+              What happens next.
+            </h2>
+          </FadeUp>
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20 max-w-4xl">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="flex gap-4 bg-white px-5 py-5">
+                <span className="flex-shrink-0 w-8 h-8 bg-gold text-white text-sm font-bold flex items-center justify-center">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-navy mb-1">{step.title}</h3>
+                  <p className="text-sm text-grey leading-relaxed">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
           <FadeUp>
             <SectionLabel>In Practice</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-8 max-w-xl">
@@ -155,9 +276,34 @@ export default function ForShopsPage() {
         </div>
       </section>
 
-      <DiagonalDivider from="#FAF7F0" to="#1A1A2E" flip />
+      <DiagonalDivider from="#FAF7F0" to="#ffffff" />
 
-      {/* ── Section 4: Founding offer ────────────────────────────────────── */}
+      {/* ── Section 5: What owners ask ───────────────────────────────────── */}
+      <section className="bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+          <FadeUp>
+            <SectionLabel>Fair Questions</SectionLabel>
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-8 max-w-xl">
+              What owners ask me on the phone.
+            </h2>
+          </FadeUp>
+          <div className="max-w-2xl divide-y divide-gray-200 border-y border-gray-200">
+            {FAQ.map((item) => (
+              <details key={item.q} className="group py-5">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4 text-base font-bold text-navy">
+                  &ldquo;{item.q}&rdquo;
+                  <span className="text-gold transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                </summary>
+                <p className="mt-3 text-sm text-grey leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <DiagonalDivider from="#ffffff" to="#1A1A2E" flip />
+
+      {/* ── Section 6: Founding offer ────────────────────────────────────── */}
       <section id="founding" className="bg-navy">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <FadeUp>

@@ -73,7 +73,7 @@ const SERVICES = [
       "Call back from the business number",
       "Texting from the business number, once carrier registration is approved",
     ],
-    tier: "Coming with our new Line plan · Android",
+    tier: "Our new Line plan · Android, in early access on Google Play",
   },
   {
     icon: <BellRing size={26} />,
