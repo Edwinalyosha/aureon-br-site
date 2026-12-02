@@ -20,7 +20,8 @@ import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { ParticleField } from "@/components/ui/ParticleField";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PricingCard } from "@/components/ui/PricingCard";
-import { PRICING_TIERS, CTA, DEMO_PHONE } from "@/lib/constants";
+import { PRICING_TIERS, CTA } from "@/lib/constants";
+import { DemoLineSection } from "@/components/features/DemoLine";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Receptionist & After-Hours Answering for Auto Shops" },
@@ -47,7 +48,7 @@ export default function HomePage() {
       <ServicesSection />
       <DiagonalDivider from="#FAF7F0" to="#ffffff" flip />
       <UseCasesSection />
-      {DEMO_PHONE && <DemoLineSection demo={DEMO_PHONE} />}
+      <DemoLineSection />
       <ProofSection />
       <DiagonalDivider from="#ffffff" to="#FAF7F0" />
       <PricingSection />
@@ -271,7 +272,7 @@ function ServicesSection() {
     {
       icon: <Smartphone size={22} />,
       title: "Aureon Phone App",
-      body: "Your business line rings on your cell (Android). Answer from anywhere and call back from the shop number.",
+      body: "Your business line rings on your cell (Android, in early access). Answer from anywhere and call back from the shop number.",
       plan: "Our new Line plan",
       soon: true,
     },
@@ -379,34 +380,6 @@ function UseCasesSection() {
             </FadeUp>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-// ─── 6. Demo line (shown only once DEMO_PHONE is set) ─────────────────────────
-function DemoLineSection({ demo }: { demo: { display: string; href: string } }) {
-  return (
-    <section className="bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 md:pb-28">
-        <FadeUp>
-          <div className="bg-navy text-white px-8 py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div>
-              <p className="text-xs font-bold tracking-widest uppercase text-goldlight mb-2">
-                Hear it for yourself
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold leading-tight">
-                Call our AI receptionist.
-              </h2>
-            </div>
-            <a
-              href={demo.href}
-              className="inline-flex items-center gap-2 bg-gold hover:bg-goldlight text-white text-lg font-semibold px-8 py-4 transition-colors self-start md:self-auto"
-            >
-              <Phone size={18} /> {demo.display}
-            </a>
-          </div>
-        </FadeUp>
       </div>
     </section>
   );
