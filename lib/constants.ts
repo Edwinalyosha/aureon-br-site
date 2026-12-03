@@ -103,11 +103,18 @@ export const PHONE_APP = {
 // Replaces the 7-day no-card trial. Card first on AUDB's sign-up page, which counts the 10 places and shows
 // "all taken" + the regular price when they're gone, so the site never counts. Lives on /for-shops only
 // (/trial redirects there). Inbound visitors still get a free consultation first (CTA below).
+// 2026-12-02 (Edwin, hive/handoffs/2026-12-02-AUDB-ABRG-founding-12-months.md): $79 for the first 12 months, then
+// the regular Line + AI price; never "for as long as you stay". Setup: the line works right away, the AI answers
+// within one business day (never "set up the same day"). Every Line plan includes 1 user; extra people $20/month
+// (AUDB, LIVE 2026-12-03).
 export const FOUNDING_OFFER = {
   plan: "Line + AI",
   monthly: 79,
+  lockMonths: 12,
+  regularMonthly: 99,
   places: 10,
   refundDays: 30,
+  extraUserMonthly: 20,
   href: "https://app.aureonnbridge.com/signup?offer=founding",
   cta: "Claim a founding spot",
 };

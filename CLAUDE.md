@@ -16,6 +16,9 @@ STEP 3 → Read memory/problems.md                (active + recurring only)
 STEP 4 → Read peers/hive-config.md + resolve digests via HIVE.md (reads_from: MTECH, AUDB, AUREA)
 STEP 5 → Report: phase, next 3 tasks, active blockers, relevant peer patterns
 ```
+Aureon system map (what exists and what's live): C:\Users\edwin\Desktop\scripe ai\aureon\docs\aureon-system.md
+— read before describing, selling or building on any Aureon capability. Don't edit it; send changes to AUDB.
+Never sell a capability the map marks BUILT, PLANNED or LATER as available.
 
 ## Current State — READ THIS FIRST (updated 2026-11-30)
 Parts of this file below were written at initial planning and are stale. Where they conflict, this
@@ -37,8 +40,10 @@ section and `lib/constants.ts` win.
     for the shop. Say "can", never "always".
   A plan flips `status` to "available" only when the piece it depends on works. Never use "Most Popular".
   Old tiers (Starter…Enterprise; Presence; Pipeline $449/$499; Momentum $849) are retired.
-- **Founding offer (Edwin, 2026-11-30) replaced the no-card trial:** Line + AI $79/month locked in, first 10
-  businesses, card first, 30-day full refund → `FOUNDING_OFFER.href` (app.aureonnbridge.com/signup?offer=founding;
+- **Founding offer (Edwin, 2026-11-30) replaced the no-card trial:** Line + AI $79/month for the first 12 months,
+  then $99 (Edwin 2026-12-02; never "as long as you stay"), first 10 businesses, card first, 30-day full refund.
+  Setup wording: "your line works right away; your AI answers within one business day" (never "same day").
+  Every Line plan includes 1 user; each extra person $20/month (AUDB LIVE 2026-12-03) → `FOUNDING_OFFER.href` (app.aureonnbridge.com/signup?offer=founding;
   AUDB counts places). Lives on `/for-shops` (cold-call page) only; `/trial` 308s there; terms §4.
   Inbound visitors get a free consultation first, so site-wide buttons point at `/contact`.
 - **Search (RANK):** `/after-hours-answering` is the inbound money page RANK's articles link to. `/blog` and
