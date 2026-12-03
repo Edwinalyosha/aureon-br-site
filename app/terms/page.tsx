@@ -44,7 +44,10 @@ export default function TermsPage() {
           <Section title="4. Founding Offer">
             The founding offer is open to the first {FOUNDING_OFFER.places} businesses that sign
             up through it. It gives you {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month
-            for as long as your subscription stays active. It is paid by card when you sign up and
+            for your first {FOUNDING_OFFER.lockMonths} monthly payments. After that, the regular{" "}
+            {FOUNDING_OFFER.plan} price applies (today ${FOUNDING_OFFER.regularMonthly} a month). The
+            plan includes 1 user; each additional user is ${FOUNDING_OFFER.extraUserMonthly} a month,
+            prorated, from the day their invitation is accepted. It is paid by card when you sign up and
             renews automatically each month until you cancel. You can cancel at any time from the
             Billing page in your dashboard. If you ask within {FOUNDING_OFFER.refundDays} days of
             your first payment, we refund that payment in full. If the subscription ends, the

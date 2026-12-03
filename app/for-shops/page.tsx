@@ -46,9 +46,10 @@ const SUMMARY = [
     icon: <DollarSign size={22} />,
     title: "What it costs",
     points: [
-      `$${FOUNDING_OFFER.monthly} a month, locked in for as long as you stay`,
+      `$${FOUNDING_OFFER.monthly} a month for your first year, then $${FOUNDING_OFFER.regularMonthly}`,
       `Founding price for the first ${FOUNDING_OFFER.places} shops only`,
-      "No setup fee. Set up the same day",
+      "No setup fee. Your line works right away; your AI answers within one business day",
+      `Includes 1 user; each extra person is $${FOUNDING_OFFER.extraUserMonthly} a month`,
       `Not happy in the first ${FOUNDING_OFFER.refundDays} days? Full refund`,
     ],
   },
@@ -66,7 +67,7 @@ const STEPS = [
   },
   {
     title: "The AI answers in your shop's name",
-    body: "When nobody picks up, or after you close, it answers with your hours and services and takes the caller's name, number and what they need. Set up the same day.",
+    body: "When nobody picks up, or after you close, it answers with your hours and services and takes the caller's name, number and what they need. It's answering within one business day.",
   },
   {
     title: "You get the message",
@@ -148,8 +149,9 @@ export default function ForShopsPage() {
             >
               When nobody can get to the phone, or after you close, an AI receptionist
               answers in your shop&apos;s name and emails you who called and what they
-              need. Founding offer: ${FOUNDING_OFFER.monthly} a month, locked in, for the
-              first {FOUNDING_OFFER.places} shops. {FOUNDING_OFFER.refundDays}-day full refund.
+              need. Founding offer for the first {FOUNDING_OFFER.places} shops:{" "}
+              ${FOUNDING_OFFER.monthly} a month for your first year
+              (then ${FOUNDING_OFFER.regularMonthly}). {FOUNDING_OFFER.refundDays}-day full refund.
             </p>
             <div
               className="hero-anim flex flex-col sm:flex-row gap-3 mb-6"
@@ -215,8 +217,8 @@ export default function ForShopsPage() {
 
           <FadeUp delay={240}>
             <p className="text-sm text-grey max-w-2xl">
-              Set up the same day: your business number, the Aureon Phone app and the
-              AI receptionist. You can keep the number customers already have by
+              Your business number and the Aureon Phone app work right away, and the AI
+              receptionist answers within one business day. You can keep the number customers already have by
               forwarding it. The app for Android is in early access on Google Play:{" "}
               <a href={PHONE_APP.url} className="text-gold font-semibold underline" rel="noopener">
                 get it here
@@ -312,8 +314,10 @@ export default function ForShopsPage() {
               ${FOUNDING_OFFER.monthly} a month, for the first {FOUNDING_OFFER.places} shops.
             </h2>
             <p className="text-cream/70 text-base leading-relaxed mb-10 max-w-xl">
-              {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month, locked in for as
-              long as you stay. Sign up with a card and we set you up the same day.
+              {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month for your first{" "}
+              {FOUNDING_OFFER.lockMonths} months, then ${FOUNDING_OFFER.regularMonthly}. Includes 1
+              user; each extra person is ${FOUNDING_OFFER.extraUserMonthly} a month. Sign up with a
+              card: your line works right away and your AI answers within one business day.
               Not happy in the first {FOUNDING_OFFER.refundDays} days? You get a full
               refund. Want to show your owner first? Book a call and we&apos;ll walk
               through it together.

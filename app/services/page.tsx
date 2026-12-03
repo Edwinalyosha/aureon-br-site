@@ -72,6 +72,7 @@ const SERVICES = [
       "Unanswered calls go to the AI automatically",
       "Call back from the business number",
       "Texting from the business number, once carrier registration is approved",
+      "Includes 1 user; each extra person is $20 a month",
     ],
     tier: "Our new Line plan · Android, in early access on Google Play",
   },

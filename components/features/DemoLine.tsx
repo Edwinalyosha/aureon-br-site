@@ -6,6 +6,7 @@ import { DEMO_PHONE } from "@/lib/constants";
 
 // "Hear it yourself": the public demo line, on / and /for-shops (hive/handoffs/2026-12-01-ABRG-demo-and-founding-page.md
 // Part A + 2026-12-02-ABRG-demo-number-go.md). Leads from the form are counted as campaign "demo-section".
+// Spanish allowed since AUDB's digest 2026-12-03 ("demo line Spanish works").
 // Slot for a demo-call video/audio clip: add it next to the copy once AGRW sends the file. No empty placeholder.
 export function DemoLineSection({ background = "white" }: { background?: "white" | "cream" }) {
   if (!DEMO_PHONE) return null;
@@ -24,7 +25,8 @@ export function DemoLineSection({ background = "white" }: { background?: "white"
                 <p className="text-sm sm:text-base text-cream/80 leading-relaxed">
                   It&apos;s set up as a demo repair shop, {DEMO_PHONE.shopName}. Ask about
                   their hours or brakes, or leave a message like a customer would. Yours
-                  would answer in your shop&apos;s name, with your hours and services.
+                  would answer in your shop&apos;s name, with your hours and services. It
+                  answers in English and Spanish.
                 </p>
                 <p className="text-xs text-cream/50 mt-3">
                   Calls last up to {DEMO_PHONE.maxMinutes} minutes. At the end it tells you it
