@@ -17,7 +17,7 @@ import { FadeUp } from "@/components/ui/FadeUp";
 import { CTA, MISSED_CALLS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Phone Answering for Auto Repair Shops | Aureon Bridge" },
+  title: { absolute: "Auto Repair Answering Service | Aureon Bridge" },
   description:
     "An AI receptionist answers the calls your auto shop misses, on your current number, from $69/month, 14 days free. Reminders, reviews and marketing coming next.",
   alternates: { canonical: "/services" },

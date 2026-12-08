@@ -16,7 +16,7 @@ const PAGES: { path: string; updated: string; changeFrequency: "weekly" | "month
   { path: "/for-shops",             updated: "2026-12-08", changeFrequency: "monthly", priority: 0.7 },
   { path: "/custom",                updated: "2026-12-08", changeFrequency: "monthly", priority: 0.7 },
   { path: "/blog",                  updated: "2026-11-30", changeFrequency: "weekly",  priority: 0.7 },
-  { path: "/privacy",               updated: "2026-11-30", changeFrequency: "yearly",  priority: 0.2 },
+  { path: "/privacy",               updated: "2026-12-08", changeFrequency: "yearly",  priority: 0.2 },
   { path: "/terms",                 updated: "2026-12-08", changeFrequency: "yearly",  priority: 0.2 },
 ];
 

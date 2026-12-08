@@ -4,7 +4,7 @@ import { FOUNDING_OFFER, MISSED_CALLS, OVERAGE_PER_MINUTE } from "@/lib/constant
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms of Service for Aureon Bridge LLC.",
+  description: "Aureon Bridge terms of service: monthly billing, the Missed Calls free trial, the founding offer, cancelling, your data and how disputes are handled.",
   alternates: { canonical: "/terms" },
 };
 

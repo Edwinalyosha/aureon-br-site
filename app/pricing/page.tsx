@@ -10,7 +10,7 @@ import { PRICING_TIERS, PRICING_TERMS, OVERAGE_PER_MINUTE, CTA, CUSTOM_BUILDS, S
 import { ParticleField } from "@/components/ui/ParticleField";
 
 export const metadata: Metadata = {
-  title: { absolute: "Answering Service Pricing: $69/month, 14 Days Free | Aureon Bridge" },
+  title: { absolute: "Answering Service Pricing: $69/mo, 14 Days Free" },
   description:
     "Missed Calls: an AI receptionist answers the calls you forward from your current number, for $69/month. Free for 14 days. No setup fees, no phone app needed.",
   alternates: { canonical: "/pricing" },
