@@ -6,13 +6,13 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
-import { PRICING_TIERS, PRICING_TERMS, OVERAGE_PER_MINUTE, CTA, CUSTOM_BUILDS, SITE_URL } from "@/lib/constants";
+import { PRICING_TIERS, PRICING_TERMS, OVERAGE_PER_MINUTE, CTA, CUSTOM_BUILDS, SITE_URL, MISSED_CALLS } from "@/lib/constants";
 import { ParticleField } from "@/components/ui/ParticleField";
 
 export const metadata: Metadata = {
-  title: { absolute: "Answering Service Pricing: $99/month | Aureon Bridge" },
+  title: { absolute: "Answering Service Pricing: $69/month, 14 Days Free | Aureon Bridge" },
   description:
-    "Catch answers your missed calls on your current number for $99/month. No setup fees, month-to-month. Pipeline and Momentum are coming soon.",
+    "Missed Calls: an AI receptionist answers the calls you forward from your current number, for $69/month. Free for 14 days. No setup fees, no phone app needed.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -56,31 +56,39 @@ function pricingSchemas(): object[] {
 const FAQ = [
   {
     q: "What can I buy today?",
-    a: "Catch. It answers the calls you miss on the number you already have, emails you a summary and transcript of each one, and keeps a callback list. Pipeline and Momentum go on sale as each one is ready. Their prices are shown so you know where you can go next.",
+    a: `Missed Calls, $${MISSED_CALLS.monthly} a month. You keep your number and forward the calls you can't answer to your Aureon number. The AI receptionist answers them, takes the caller's name, number and what they need, emails you the message and puts it on the callback list in your dashboard. Pipeline and Momentum go on sale as each one is ready. Their prices are shown so you know where you can go next.`,
+  },
+  {
+    q: `What happens after the ${MISSED_CALLS.trialDays} days?`,
+    a: `${MISSED_CALLS.trialLine} We email you ${MISSED_CALLS.reminderDaysBefore} days before the trial ends. If you use the ${MISSED_CALLS.trialMinutes} minutes early, the plan starts then, so the AI never stops answering.`,
+  },
+  {
+    q: "Do I need an app?",
+    a: "Not for Missed Calls. Your phones stay as they are. Messages come by email and wait on the callback list in your web dashboard, which works on any phone or computer.",
+  },
+  {
+    q: "Do I keep my number?",
+    a: "Yes. Customers keep calling the number they already have. You turn on call forwarding for busy or unanswered calls, so the AI only picks up when you don't. Turning forwarding off stops it within seconds.",
+  },
+  {
+    q: "How do I forward my calls?",
+    a: "You get an Aureon number when you sign up. Then you turn on \"forward when busy or no answer\" on your phone line, pointed at that number. Our forwarding page has the codes for the common carriers: aureonnbridge.com/forwarding.",
   },
   {
     q: "What happens on the free consultation?",
-    a: "We look at how your shop handles calls today and tell you straight whether Catch would help. If it's a fit, we set it up on your current number through call forwarding. If it isn't, you've lost half an hour and nothing else.",
-  },
-  {
-    q: "Do I need a new phone number?",
-    a: "Not for Catch. You turn on call forwarding for unanswered calls, so the AI only picks up when you don't. Turning forwarding off stops it within seconds.",
-  },
-  {
-    q: "How long does setup take?",
-    a: "About 20 minutes for Catch. We set it up with you, turn on forwarding and make a test call together.",
+    a: "We look at how your shop handles calls today and tell you straight whether Missed Calls would help. If it isn't a fit, you've lost half an hour and nothing else.",
   },
   {
     q: "Is there a long-term contract?",
-    a: "No. It's month-to-month, billed monthly in advance. Cancel with 30 days' notice, or 60 days' notice on Momentum. No penalties.",
+    a: "No. It's month-to-month, billed monthly in advance. Missed Calls: cancel any time in Billing. Pipeline needs 30 days' notice, Momentum 60. No penalties.",
   },
   {
     q: "What happens if I cancel?",
-    a: "You keep your data. On request, we export your call history, transcripts and customer details in a format you can use. The AI stops answering when the plan ends.",
+    a: `You keep your data. On request, we export your call history and customer details in a format you can use. The AI stops answering when the plan ends. On Missed Calls, if you ask within ${MISSED_CALLS.refundDays} days of your first payment, we refund it.`,
   },
   {
     q: "What if I use more call minutes than my plan includes?",
-    a: `Each plan includes a monthly allowance of AI call minutes (150 on Catch). Minutes beyond that are billed at $${OVERAGE_PER_MINUTE.toFixed(2)} per minute.`,
+    a: `Each plan includes a monthly allowance of AI call minutes (200 on Missed Calls). Minutes beyond that are added to your next bill at $${OVERAGE_PER_MINUTE.toFixed(2)} per minute. We email you at 80% and at 100% of your minutes.`,
   },
   {
     q: "Is there a setup fee?",
@@ -104,17 +112,18 @@ export default function PricingPage() {
           <div className="max-w-2xl">
             <SectionLabel>Pricing</SectionLabel>
             <h1 className="text-3xl sm:text-4xl font-bold text-navy leading-tight mb-4">
-              Start at $99. Add more as it&apos;s ready.
+              Start at ${MISSED_CALLS.monthly}. Try it free for {MISSED_CALLS.trialDays} days.
             </h1>
             <p className="text-grey text-base leading-relaxed mb-5">
-              Catch answers the calls you miss, on the number you already have.
-              Each plan above it adds a bigger job, and goes on sale when that
-              part is built and working. No setup fees. Month-to-month.
+              Missed Calls answers the calls you can&apos;t get to, on the number you
+              already have. Each plan above it adds a bigger job, and goes on sale when
+              that part is built and working. No setup fees. Month-to-month.
             </p>
             <div className="border-l-4 border-gold bg-cream px-5 py-4">
               <p className="text-sm text-grey leading-relaxed">
-                Want to talk it through first? Book a free consultation and
-                we&apos;ll walk you through it.
+                Try it free for two weeks on the calls you&apos;re already missing.
+                Cancel before then and you pay nothing. Want to talk it through
+                first? Book a free consultation.
               </p>
             </div>
           </div>
@@ -170,8 +179,8 @@ export default function PricingPage() {
                 </p>
                 <p className="text-xs text-cream/70 leading-relaxed mb-5">
                   Tell us how your shop handles calls today. We&apos;ll call you within one
-                  business day, show you what Catch would do on your number, and give you a
-                  straight answer on whether it&apos;s worth $99 a month.
+                  business day, show you what Missed Calls would do on your number, and give you a
+                  straight answer on whether it&apos;s worth ${MISSED_CALLS.monthly} a month.
                 </p>
                 <Link
                   href={CTA.primary.href}
@@ -227,15 +236,16 @@ export default function PricingPage() {
               Find out how many calls you&apos;re missing.
             </h2>
             <p className="text-cream/70 text-base leading-relaxed mb-8 max-w-md mx-auto">
-              Book a free 30-minute consultation. If Catch is a fit, we set it up on
-              your current number. If it&apos;s not, you&apos;ve lost nothing.
+              Try Missed Calls free for {MISSED_CALLS.trialDays} days on your current number.
+              Cancel before then and you pay nothing. Or book a free 30-minute
+              consultation first.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <CTAButton href={CTA.primary.href} variant="primary" className="text-base px-8 py-4">
-                {CTA.primary.label} <ArrowRight size={16} className="ml-1" />
+              <CTAButton href={MISSED_CALLS.href} variant="primary" className="text-base px-8 py-4">
+                {MISSED_CALLS.cta} <ArrowRight size={16} className="ml-1" />
               </CTAButton>
-              <CTAButton href={CTA.secondary.href} variant="secondary" className="text-base px-8 py-4">
-                {CTA.secondary.label}
+              <CTAButton href={CTA.primary.href} variant="secondary" className="text-base px-8 py-4">
+                {CTA.primary.label}
               </CTAButton>
             </div>
           </FadeUp>

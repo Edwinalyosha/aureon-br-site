@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Aureon Bridge",
   },
   description:
-    "An AI receptionist that answers the calls your auto repair shop misses, on your current number, and emails you who called and why. $99/month.",
+    "An AI receptionist that answers the calls your auto repair shop misses, on your current number, and emails you who called and why. $69/month, 14 days free.",
   openGraph: {
     title: "Aureon Bridge — Bridge the Gap. Automate the Rest.",
     description:
@@ -84,7 +84,7 @@ export default function RootLayout({
               }),
               openingHours: ["Mo-Fr 08:00-18:00", "Sa 09:00-14:00"],
               description:
-                "AI receptionist for independent auto repair shops: answers missed and after-hours calls on the shop's current number and emails the owner a summary and transcript.",
+                "AI receptionist for independent auto repair shops: answers missed and after-hours calls on the shop's current number and emails the owner each message.",
               areaServed: {
                 "@type": "AdministrativeArea",
                 name: "Washington, D.C. Metropolitan Area",

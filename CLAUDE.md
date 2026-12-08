@@ -27,8 +27,10 @@ section and `lib/constants.ts` win.
 - **Roadmap across all Aureon projects:** `context/roadmap.md`.
 - **Strategy:** "Aureon Bridge Strategy Review" v2 (2026-11-05) — summarised in `context/roadmap.md`.
 - **Plans (monthly, no setup fees), source of truth `PRICING_TIERS` in `lib/constants.ts`:**
-  - Catch $99, 150 min — **the only plan on sale.** AI answers missed/after-hours calls via forwarding on
-    the shop's current number; summary + transcript email; callback list; monthly report.
+  - Missed Calls $69, 200 min, 1 user — **the plan on sale** (AUDB LIVE 2026-12-08, replaced Catch $99 on the site;
+    "Catch" now only names old custom deals). Shop forwards unanswered calls to its Aureon number; AI takes the
+    message; emailed + dashboard callback list. No app, no ringing, no texts. Free 14 days or 60 AI minutes, card
+    first → `MISSED_CALLS.href` (signup?plan=missed_calls); terms §4A. Source: `MISSED_CALLS` in lib/constants.ts.
   - Pipeline $349, 600 min — coming soon (needs Tekmetric sync; the Steer replacement).
   - Momentum $799, 1,000 min — coming soon, limited places.
   - **New lineup (Edwin, 2026-11-26), staged per `hive/handoffs/2026-11-26-ABRG-pricing-lineup.md`:**
