@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Aureon Bridge LLC.",
+  description: "How Aureon Bridge collects, uses and protects your information: contact details, calls, texts and email, your privacy rights and how long we keep it.",
   alternates: { canonical: "/privacy" },
 };
 

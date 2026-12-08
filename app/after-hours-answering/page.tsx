@@ -65,6 +65,10 @@ const FAQ = [
     a: `$${PLAN.monthly} a month with ${PLAN.includedMinutes} minutes of AI calls included, and the first ${MISSED_CALLS.trialDays} days are free. ${MISSED_CALLS.trialLine} No setup fee.`,
   },
   {
+    q: "Is this the same as an automotive answering service?",
+    a: "Yes, it does the same job: it answers your shop's calls and takes the message. The difference is that it's an AI that answers in your shop's name, and it only picks up the calls nobody at the shop gets to.",
+  },
+  {
     q: "Is an AI right for every call?",
     a: "No. It fits returning customers best. A new customer who needs a diagnosis usually wants a person, so the AI takes their details and you call them back with the shop's own knowledge.",
   },
