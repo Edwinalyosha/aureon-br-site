@@ -74,7 +74,7 @@ export default function CustomBuildsPage() {
               className="hero-anim text-base sm:text-lg text-cream/80 leading-relaxed mb-8"
               style={{ animationDelay: "150ms" }}
             >
-              Catch answers your phone. Some businesses need more: an assistant
+              Missed Calls answers your phone. Some businesses need more: an assistant
               on your website, a voice agent that knows your services, or
               automations that move information between the tools you already
               use. We build them around your shop, at a fixed price.
@@ -172,7 +172,7 @@ export default function CustomBuildsPage() {
               <p className="text-sm text-grey leading-relaxed">
                 Only need your missed calls answered?{" "}
                 <Link href="/pricing" className="text-gold font-semibold hover:text-navy transition-colors">
-                  Catch does that for $99/month →
+                  Missed Calls does that for $69/month →
                 </Link>
               </p>
             </FadeUp>

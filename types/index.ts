@@ -25,4 +25,6 @@ export interface PricingTier {
   /** Days of notice to cancel. */
   noticeDays: number;
   highlighted?: boolean;
+  /** Self-serve sign-up on AUDB. When set, the card's main button goes there; the consultation link sits below. */
+  signup?: { href: string; label: string };
 }

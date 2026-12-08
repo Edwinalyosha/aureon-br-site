@@ -14,16 +14,16 @@ import { ParticleField } from "@/components/ui/ParticleField";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
-import { CTA } from "@/lib/constants";
+import { CTA, MISSED_CALLS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Phone Answering for Auto Repair Shops | Aureon Bridge" },
   description:
-    "An AI receptionist answers the calls your auto shop misses, on your current number, from $99/month. Reminders, reviews and marketing coming next.",
+    "An AI receptionist answers the calls your auto shop misses, on your current number, from $69/month, 14 days free. Reminders, reviews and marketing coming next.",
   alternates: { canonical: "/services" },
 };
 
-// Ordered by plan. "tier" names the cheapest plan that includes the service; only Catch is on sale today.
+// Ordered by plan. "tier" names the cheapest plan that includes the service; only Missed Calls is on sale today.
 const SERVICES = [
   {
     icon: <Phone size={26} />,
@@ -32,15 +32,15 @@ const SERVICES = [
     headline: "The calls you can't get to still get answered.",
     body: [
       "When everyone's busy with a customer or under a car, the phone rings out. Most callers don't leave a voicemail. They call the next shop.",
-      "The AI answers only the calls you don't pick up, on the number you already have. It takes the caller's name, number and reason, tells them the shop will call back, and emails you a summary.",
+      "The AI answers only the calls you don't pick up, on the number you already have. It takes the caller's name, number and reason, tells them the shop will call back, and emails you the message.",
     ],
     gets: [
       "Missed and after-hours calls answered, day or night",
       "Works through call forwarding, so your number and phones stay the same",
-      "Summary and full transcript emailed after every call",
+      "Each message emailed to you: who called, their number and what they need",
       "A callback list of everyone waiting to hear back",
     ],
-    tier: "All plans, from Catch",
+    tier: "All plans, from Missed Calls",
   },
   {
     icon: <BarChart3 size={26} />,
@@ -56,7 +56,7 @@ const SERVICES = [
       "What people were calling about",
       "Callbacks still open",
     ],
-    tier: "All plans, from Catch",
+    tier: "All plans",
   },
   {
     icon: <Smartphone size={26} />,
@@ -160,7 +160,7 @@ const INDUSTRIES = [
   },
   {
     name: "Any Business That Misses Calls",
-    body: "If your phone rings while you're busy doing the work, Catch can answer it. Book a call and we'll tell you whether it fits.",
+    body: "If your phone rings while you're busy doing the work, Missed Calls can answer it. Book a call and we'll tell you whether it fits.",
     active: true,
   },
 ];
@@ -184,8 +184,8 @@ export default function ServicesPage() {
               className="hero-anim text-base sm:text-lg text-cream/80 leading-relaxed mb-8"
               style={{ animationDelay: "150ms" }}
             >
-              Start with Catch: an AI receptionist on the number you already
-              have, $99 a month. As each next piece is ready, you can add your
+              Start with Missed Calls: an AI receptionist on the number you already
+              have, ${MISSED_CALLS.monthly} a month, free for the first {MISSED_CALLS.trialDays} days. As each next piece is ready, you can add your
               business phone in an app, reminders and reviews that run
               themselves, and marketing done for you.
             </p>
@@ -313,7 +313,7 @@ export default function ServicesPage() {
               Talk it through first.
             </h2>
             <p className="text-cream/70 text-base leading-relaxed mb-8 max-w-lg mx-auto">
-              Book a free 30-minute consultation. If Catch is a fit, we set it up on
+              Book a free 30-minute consultation. If Missed Calls is a fit, we set it up on
               your current number in about 20 minutes, and if it&apos;s ever not for
               you, we switch your forwarding back.
             </p>

@@ -7,16 +7,17 @@ import { CalloutBlock } from "@/components/ui/CalloutBlock";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
 import { ParticleField } from "@/components/ui/ParticleField";
-import { CONTACT, CTA, DEMO_PHONE, FOUNDING_OFFER, PHONE_APP } from "@/lib/constants";
+import { CONTACT, CTA, DEMO_PHONE, FOUNDING_OFFER, MISSED_CALLS, PHONE_APP } from "@/lib/constants";
 
 // The page every outreach points to: cold calls, voicemails, texts and cold email (AGRW, 2026-12-01).
-// Sells the founding offer (card first, on AUDB's sign-up page). On a phone, the problem, the offer and both
-// buttons must show without scrolling.
+// Leads with Missed Calls, the easy first step (keep your number, 14 days free; AUDB 2026-12-08), and keeps the
+// founding offer (Line + AI, card first) for shops that want the business line on their phone. On a phone, the
+// problem, the offer and both buttons must show without scrolling.
 // Search visitors land on /after-hours-answering instead, which leads with a free consultation.
 export const metadata: Metadata = {
   title: "AI Receptionist for Auto Repair Shops",
   description:
-    "Your shop's line on your phone, with an AI receptionist for the calls you miss. Founding price $79/month for the first 10 shops, 30-day refund.",
+    "An AI receptionist answers the calls your shop misses, on the number you already have. Try it free for 14 days, then $69/month. No phone app needed.",
   alternates: { canonical: "/for-shops" },
   robots: { index: true, follow: true },
 };
@@ -36,9 +37,9 @@ const SUMMARY = [
     icon: <Wrench size={22} />,
     title: "What I set up",
     points: [
-      `Your business line rings on your phone (Aureon Phone app, Android, ${PHONE_APP.status})`,
-      "When nobody picks up, the AI answers and takes name, number and what's wrong",
-      "Emails you a summary and transcript after every AI call",
+      "You keep your number and forward the calls you can't get to",
+      "The AI answers in your shop's name and takes name, number and what's wrong",
+      "Emails you each message, in English or Spanish",
       "Keeps a callback list so nobody gets forgotten",
     ],
   },
@@ -46,32 +47,31 @@ const SUMMARY = [
     icon: <DollarSign size={22} />,
     title: "What it costs",
     points: [
-      `$${FOUNDING_OFFER.monthly} a month for your first year, then $${FOUNDING_OFFER.regularMonthly}`,
-      `Founding price for the first ${FOUNDING_OFFER.places} shops only`,
-      "No setup fee. Your line works right away; your AI answers within one business day",
-      `Includes 1 user; each extra person is $${FOUNDING_OFFER.extraUserMonthly} a month`,
-      `Not happy in the first ${FOUNDING_OFFER.refundDays} days? Full refund`,
+      `$${MISSED_CALLS.monthly} a month, free for your first ${MISSED_CALLS.trialDays} days (or ${MISSED_CALLS.trialMinutes} AI minutes)`,
+      "Cancel before the trial ends and you pay nothing",
+      "No setup fee, no phone app needed",
+      `Want the business line on your phone too? Founding price $${FOUNDING_OFFER.monthly} a month for your first year (first ${FOUNDING_OFFER.places} shops)`,
     ],
   },
 ];
 
-// What happens after you sign up. Only what works today: no texting, no iPhone app, no booking into shop software.
+// What happens after you sign up for Missed Calls. Only what works today: no texting, no booking into shop software.
 const STEPS = [
   {
-    title: "Claim your spot",
-    body: "Sign up with a card. It takes a few minutes and holds your founding price.",
+    title: "Start your free trial",
+    body: `Sign up with a card. Nothing is charged for ${MISSED_CALLS.trialDays} days, and we email you ${MISSED_CALLS.reminderDaysBefore} days before the trial ends.`,
   },
   {
-    title: "Your number",
-    body: "Pick a new business number, or keep the one customers already have and forward it to us.",
+    title: "Forward your calls",
+    body: "You get an Aureon number. Turn on \"forward when busy or no answer\" on your shop line, pointed at it. Customers keep calling the number they know.",
   },
   {
     title: "The AI answers in your shop's name",
-    body: "When nobody picks up, or after you close, it answers with your hours and services and takes the caller's name, number and what they need. It's answering within one business day.",
+    body: "Tell it your hours and services in the dashboard and make a test call. When nobody picks up, it answers and takes the caller's name, number and what they need.",
   },
   {
     title: "You get the message",
-    body: "A summary and transcript of every AI-answered call by email and in the Aureon Phone app, plus a callback list so nobody gets forgotten.",
+    body: "Each message lands in your inbox and on the callback list in your dashboard, so nobody gets forgotten.",
   },
 ];
 
@@ -79,7 +79,7 @@ const STEPS = [
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
     q: "We answer all our calls.",
-    a: "Even at lunch, after close, on a Saturday, or when you're on another line? It only picks up the calls nobody gets to. If you really do answer everything, it never has to, and the 30-day refund covers you.",
+    a: `Even at lunch, after close, on a Saturday, or when you're on another line? It only picks up the calls nobody gets to. Try it free for ${MISSED_CALLS.trialDays} days and see how many it catches. If it's none, cancel and you pay nothing.`,
   },
   {
     q: "Customers hate talking to robots.",
@@ -102,11 +102,19 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "I already have voicemail-to-text.",
-    a: "Voicemail only works when the caller leaves one, and many don't. The AI asks for their name, number and why they called, then emails you a summary and transcript right away.",
+    a: "Voicemail only works when the caller leaves one, and many don't. The AI asks for their name, number and why they called, then emails you the message right away.",
+  },
+  {
+    q: "Do I need an app?",
+    a: "Not for Missed Calls. It works with the phones you already have, iPhone or Android or a desk phone. Messages come by email and wait on your callback list in the browser.",
+  },
+  {
+    q: `What happens after ${MISSED_CALLS.trialDays} days?`,
+    a: `${MISSED_CALLS.trialLine} If you use the ${MISSED_CALLS.trialMinutes} minutes sooner, the plan starts then, so the AI never stops answering.`,
   },
   {
     q: "I'm on iPhone.",
-    a: "The Aureon Phone app is Android only for now. On iPhone you still get a summary of every AI-answered call by email, and your callback list in the browser.",
+    a: "Missed Calls works with any phone. The Aureon Phone app, for the founding offer's business line, is Android only for now; on iPhone you get the messages by email and your callback list in the browser.",
   },
   {
     q: "Why does Google Play say the app is in testing?",
@@ -149,19 +157,19 @@ export default function ForShopsPage() {
             >
               When nobody can get to the phone, or after you close, an AI receptionist
               answers in your shop&apos;s name and emails you who called and what they
-              need. Founding offer for the first {FOUNDING_OFFER.places} shops:{" "}
-              ${FOUNDING_OFFER.monthly} a month for your first year
-              (then ${FOUNDING_OFFER.regularMonthly}). {FOUNDING_OFFER.refundDays}-day full refund.
+              need. Keep your number. Try it free for two weeks on the calls you&apos;re
+              already missing, then ${MISSED_CALLS.monthly} a month. Cancel before then and
+              you pay nothing.
             </p>
             <div
               className="hero-anim flex flex-col sm:flex-row gap-3 mb-6"
               style={{ animationDelay: "220ms" }}
             >
               <a
-                href={FOUNDING_OFFER.href}
+                href={MISSED_CALLS.href}
                 className="inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldlight text-white text-sm font-semibold px-8 py-4 transition-colors"
               >
-                {FOUNDING_OFFER.cta} →
+                {MISSED_CALLS.cta} →
               </a>
               <Link
                 href={CTA.primary.href}
@@ -177,6 +185,15 @@ export default function ForShopsPage() {
             >
               {DEMO_PHONE ? "Hear it answer a call first" : "See the 60-second version"} <ArrowDown size={15} />
             </a>
+            <p
+              className="hero-anim mt-3 text-xs text-cream/60"
+              style={{ animationDelay: "320ms" }}
+            >
+              Want your business line on your phone too?{" "}
+              <a href="#founding" className="text-goldlight underline hover:text-cream">
+                Founding offer: ${FOUNDING_OFFER.monthly} a month for the first {FOUNDING_OFFER.places} shops
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -217,9 +234,10 @@ export default function ForShopsPage() {
 
           <FadeUp delay={240}>
             <p className="text-sm text-grey max-w-2xl">
-              Your business number and the Aureon Phone app work right away, and the AI
-              receptionist answers within one business day. You can keep the number customers already have by
-              forwarding it. The app for Android is in early access on Google Play:{" "}
+              Missed Calls works on the phones you already have. Want a business line that
+              rings on your phone instead? With the founding offer, your business number and
+              the Aureon Phone app work right away, and the AI receptionist answers within one
+              business day. The app for Android is in early access on Google Play:{" "}
               <a href={PHONE_APP.url} className="text-gold font-semibold underline" rel="noopener">
                 get it here
               </a>{" "}
@@ -236,12 +254,12 @@ export default function ForShopsPage() {
       <section className="bg-cream">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
           <FadeUp>
-            <SectionLabel>After You Sign Up</SectionLabel>
+            <SectionLabel>Your Free Trial</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-8 max-w-xl">
-              What happens next.
+              What happens when you try it.
             </h2>
           </FadeUp>
-          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-20 max-w-4xl">
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 max-w-4xl">
             {STEPS.map((step, i) => (
               <li key={step.title} className="flex gap-4 bg-white px-5 py-5">
                 <span className="flex-shrink-0 w-8 h-8 bg-gold text-white text-sm font-bold flex items-center justify-center">
@@ -254,6 +272,21 @@ export default function ForShopsPage() {
               </li>
             ))}
           </ol>
+          <div className="mb-20 flex flex-col sm:flex-row sm:items-center gap-4">
+            <a
+              href={MISSED_CALLS.href}
+              className="inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldlight text-white text-sm font-semibold px-8 py-4 transition-colors"
+            >
+              {MISSED_CALLS.cta} →
+            </a>
+            <p className="text-xs text-grey max-w-sm">
+              Forwarding codes for your carrier:{" "}
+              <Link href="/forwarding" className="text-gold font-semibold underline">
+                forwarding setup
+              </Link>
+              . 200 AI minutes a month, 1 user.
+            </p>
+          </div>
 
           <FadeUp>
             <SectionLabel>In Practice</SectionLabel>
@@ -311,7 +344,7 @@ export default function ForShopsPage() {
           <FadeUp>
             <SectionLabel light>Founding Offer</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-4 max-w-xl">
-              ${FOUNDING_OFFER.monthly} a month, for the first {FOUNDING_OFFER.places} shops.
+              Your business line on your phone: ${FOUNDING_OFFER.monthly} a month, for the first {FOUNDING_OFFER.places} shops.
             </h2>
             <p className="text-cream/70 text-base leading-relaxed mb-10 max-w-xl">
               {FOUNDING_OFFER.plan} for ${FOUNDING_OFFER.monthly} a month for your first{" "}

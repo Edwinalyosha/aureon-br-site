@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDING_OFFER, OVERAGE_PER_MINUTE } from "@/lib/constants";
+import { FOUNDING_OFFER, MISSED_CALLS, OVERAGE_PER_MINUTE } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <div className="bg-white min-h-[70dvh]">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20 md:py-28">
         <h1 className="text-3xl font-bold text-navy mb-2">Terms of Service</h1>
-        <p className="text-xs text-grey mb-10">Last updated: November 30, 2026</p>
+        <p className="text-xs text-grey mb-10">Last updated: December 8, 2026</p>
 
 
         <div className="space-y-8 text-grey">
@@ -26,7 +26,7 @@ export default function TermsPage() {
           <Section title="2. Payment Terms">
             There is no setup fee. Plans are billed monthly in advance, on the same
             calendar date each month. Each plan includes a monthly allowance of call
-            minutes (Catch 150, Pipeline 600, Momentum 1,000); minutes beyond the
+            minutes (Missed Calls and Line + AI 200, Pipeline 600, Momentum 1,000); minutes beyond the
             allowance are billed at ${OVERAGE_PER_MINUTE.toFixed(2)} per minute in the
             following invoice. Invoices unpaid after 14 days are subject to service
             suspension. All prices are in USD. Rates for existing clients rise at
@@ -34,9 +34,10 @@ export default function TermsPage() {
           </Section>
 
           <Section title="3. Service Agreement and Exit Terms">
-            Service is month-to-month with no long-term contract. Catch and
-            Pipeline clients may cancel with 30 days&apos; written notice; Momentum
-            clients with 60 days&apos; written notice. No early-termination
+            Service is month-to-month with no long-term contract. Plans bought on our
+            sign-up page (Missed Calls, Line, Line + AI) can be cancelled at any time from the
+            Billing page in your dashboard. Pipeline clients may cancel with 30 days&apos;
+            written notice; Momentum clients with 60 days&apos; written notice. No early-termination
             penalties apply. Final month prorated if applicable.
           </Section>
 
@@ -52,6 +53,19 @@ export default function TermsPage() {
             Billing page in your dashboard. If you ask within {FOUNDING_OFFER.refundDays} days of
             your first payment, we refund that payment in full. If the subscription ends, the
             founding price ends with it.
+          </Section>
+
+          <Section title="4A. Missed Calls Free Trial">
+            Missed Calls includes a free trial of {MISSED_CALLS.trialDays} days or your first{" "}
+            {MISSED_CALLS.trialMinutes} AI minutes, whichever comes first. You give a card when you sign
+            up; nothing is charged during the trial. We email you {MISSED_CALLS.reminderDaysBefore} days
+            before the trial ends. Unless you cancel from the Billing page in your dashboard before it
+            ends, the plan renews automatically at ${MISSED_CALLS.monthly} a month, charged to that
+            card, and each month after that until you cancel. If you use the{" "}
+            {MISSED_CALLS.trialMinutes} trial minutes before the {MISSED_CALLS.trialDays} days are up,
+            the paid plan starts then, so calls keep being answered.
+            If you ask within {MISSED_CALLS.refundDays} days of your first payment, we refund that
+            payment in full.
           </Section>
 
           <Section title="5. What You Own">

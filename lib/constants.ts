@@ -147,40 +147,61 @@ export const CUSTOM_BUILDS = {
   typicalWeeks: "2–4",
 };
 
-// TODO: confirm the overage rate after the Vapi per-minute cost check.
+// AUDB bills extra AI minutes at $0.25 on the next bill (Missed Calls handoff, 2026-12-08); emails at 80% and 100%.
 export const OVERAGE_PER_MINUTE = 0.25;
+
+// Missed Calls (AUDB LIVE 2026-12-08; hive/handoffs/2026-12-08-AUDB-ABRG-missed-calls-plan.md). Replaces Catch $99
+// on the site; "Catch" now only names old custom deals. The trial is AUDB's: card at sign-up, nothing charged for
+// 14 days or the first 60 AI minutes (whichever comes first), reminder email 2 days before it ends. The AI never
+// stops: if the 60 minutes run out early, the plan starts then. No phone app, no ringing, no calling out, no texts.
+export const MISSED_CALLS = {
+  monthly: 69,
+  trialDays: 14,
+  trialMinutes: 60,
+  reminderDaysBefore: 2,
+  refundDays: 30,
+  users: 1,
+  href: "https://app.aureonnbridge.com/signup?plan=missed_calls",
+  cta: "Try it free for 14 days",
+  // AUDB's exact trial line (Checkout, sign-up, emails). Keep the site consistent with it.
+  trialLine:
+    "Free for 14 days or your first 60 AI minutes, whichever comes first. Then $69 / month, charged to this card. " +
+    "Cancel any time before then in Billing and you pay nothing.",
+};
 
 export const PRICING_TERMS = [
   "No setup fees. Billed monthly in advance. Month-to-month, no long-term contract.",
-  "Cancel with 30 days' notice (60 days for Momentum). You keep your data, exported on request.",
+  "Missed Calls: cancel any time in Billing. Pipeline: 30 days' notice; Momentum: 60. You keep your data, exported on request.",
   "Rates for existing clients rise at most once a year, by no more than 5%, with 30 days' notice.",
 ];
 
-// Low to high: Catch is the plan on sale today; each step up adds a bigger job.
-// Lineup approved by Edwin 2026-11-26 (hive/handoffs/2026-11-26-ABRG-pricing-lineup.md), Stage 1:
-// Presence is gone; Catch becomes "Line + AI" at Stage 2, when AUDB says it's live in Stripe.
+// Low to high: Missed Calls is the plan on sale today; each step up adds a bigger job.
+// Lineup: hive/handoffs/2026-11-26-ABRG-pricing-lineup.md + 2026-12-08 Missed Calls. Line $30 and Line + AI $99
+// are sold by AUDB (founding offer on /for-shops); they join this table at Stage 3 (Edwin's legal review).
 // A plan moves from "coming-soon" to "available" only when the piece it depends on works:
 //   Pipeline → Tekmetric sync · Momentum → after Pipeline.
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: "catch",
-    name: "Catch",
-    tagline: "Never lose a missed call.",
-    monthly: 99,
-    includedMinutes: 150,
+    id: "missed_calls",
+    name: "Missed Calls",
+    tagline: "Keep your number. Try it free for 14 days.",
+    monthly: 69,
+    includedMinutes: 200,
     status: "available",
-    availability: "Available now",
-    noticeDays: 30,
+    availability: "Available now · 14 days free",
+    noticeDays: 0,
     description:
-      "Keeps your number and your phone. When you can't pick up, the AI answers and tells you who called and why.",
+      "Keep your number and your phones. Forward the calls you can't answer to your Aureon number: the AI receptionist answers them, takes the message and emails it to you.",
     features: [
-      "AI answers missed and after-hours calls on your current number",
-      "Takes the caller's name, number and reason, and can note the vehicle when set up for your shop",
-      "Summary and transcript emailed after every call",
-      "Callback list in your dashboard",
-      "Monthly missed-call report",
+      "AI answers the calls you forward from your current number",
+      "Takes the caller's name, number and what they need, and can note the vehicle when set up for your shop",
+      "Each message emailed to you",
+      "Callback list in your web dashboard",
+      "English, or English and Spanish",
+      "1 user. No phone app needed",
     ],
     highlighted: true,
+    signup: { href: MISSED_CALLS.href, label: MISSED_CALLS.cta },
   },
   {
     id: "pipeline",
@@ -192,9 +213,9 @@ export const PRICING_TIERS: PricingTier[] = [
     availability: "Coming soon · Tekmetric shops first",
     noticeDays: 30,
     description:
-      "Everything in Catch, plus your business line in the Aureon Phone app and reminders, reviews and campaigns that go out on their own.",
+      "Everything in Missed Calls, plus your business line in the Aureon Phone app and reminders, reviews and campaigns that go out on their own.",
     features: [
-      "Everything in Catch",
+      "Everything in Missed Calls",
       "Aureon Phone app (Android): your business line on your cell",
       "Texting with customers from your business number, once carrier registration is approved",
       "Syncs with your shop management system: customer details in texts and on the ring screen",

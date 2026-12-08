@@ -5,16 +5,16 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { FadeUp } from "@/components/ui/FadeUp";
-import { CONTACT, CTA, PRICING_TERMS, PRICING_TIERS, SITE_URL } from "@/lib/constants";
+import { CONTACT, CTA, MISSED_CALLS, PRICING_TERMS, PRICING_TIERS, SITE_URL } from "@/lib/constants";
 
 // The inbound "money page": RANK's search articles link here (Edwin, 2026-11-30). Search visitors get
 // a free consultation first. /for-shops stays the cold-call page. Facts come from Edwin's RANK interview
 // (content engine/sites/ABRG/interview-2026-11-29.md) and prices only from lib/constants.ts.
-const CATCH = PRICING_TIERS.find((t) => t.id === "catch")!;
+const PLAN = PRICING_TIERS.find((t) => t.id === "missed_calls")!;
 
 export const metadata: Metadata = {
   title: { absolute: "After-Hours Answering Service for Auto Repair Shops" },
-  description: `An AI receptionist answers your shop's missed and after-hours calls on your current number and emails you who called. $${CATCH.monthly}/month, no setup fee.`,
+  description: `An AI receptionist answers your shop's missed and after-hours calls on your current number and emails you who called. $${PLAN.monthly}/month, ${MISSED_CALLS.trialDays} days free.`,
   alternates: { canonical: "/after-hours-answering" },
 };
 
@@ -33,7 +33,7 @@ const STEPS = [
   },
   {
     title: "You get the details",
-    body: "A summary and the transcript land in your inbox, and the caller goes on your callback list. When you call back, you already know who it is and what they need.",
+    body: "The message lands in your inbox, and the caller goes on your callback list. When you call back, you already know who it is and what they need.",
   },
 ];
 
@@ -58,11 +58,11 @@ const FAQ = [
   },
   {
     q: "How long does setup take?",
-    a: "About 20 minutes. We set up the forwarding with you and make a test call together. Forwarding is set with a short code from your carrier; we look it up for you, including the code to turn it off.",
+    a: "On your own, you tell the AI your hours and services in the dashboard, make a test call and turn on forwarding with a short code from your carrier; our forwarding page has the codes, including the one to turn it off. Book a free consultation and we do it with you in about 20 minutes.",
   },
   {
     q: "What does it cost?",
-    a: `$${CATCH.monthly} a month with ${CATCH.includedMinutes} minutes of AI calls included. No setup fee, month-to-month, and you can cancel with ${CATCH.noticeDays} days' notice.`,
+    a: `$${PLAN.monthly} a month with ${PLAN.includedMinutes} minutes of AI calls included, and the first ${MISSED_CALLS.trialDays} days are free. ${MISSED_CALLS.trialLine} No setup fee.`,
   },
   {
     q: "Is an AI right for every call?",
@@ -70,7 +70,7 @@ const FAQ = [
   },
   {
     q: "What happens if I cancel?",
-    a: "The AI stops answering when the plan ends, and you switch your forwarding back. You keep your data; on request we export your call history and transcripts.",
+    a: "The AI stops answering when the plan ends, and you switch your forwarding back. You keep your data; on request we export your call history.",
   },
 ];
 
@@ -92,7 +92,7 @@ const serviceSchema = {
   url: `${SITE_URL}/after-hours-answering`,
   provider: { "@type": "ProfessionalService", name: "Aureon Bridge", url: SITE_URL },
   areaServed: { "@type": "Country", name: "United States" },
-  offers: { "@type": "Offer", price: CATCH.monthly, priceCurrency: "USD", url: `${SITE_URL}/pricing` },
+  offers: { "@type": "Offer", price: PLAN.monthly, priceCurrency: "USD", url: `${SITE_URL}/pricing` },
 };
 
 export default function AfterHoursAnsweringPage() {
@@ -117,7 +117,7 @@ export default function AfterHoursAnsweringPage() {
             <p className="text-base sm:text-lg text-cream/80 leading-relaxed mb-8">
               When nobody at your shop can pick up, an AI receptionist answers on the
               number you already have. It finds out who&apos;s calling and why, then emails
-              you the details so you can call back. ${CATCH.monthly} a month, no setup fee.
+              you the details so you can call back. ${PLAN.monthly} a month, free for the first {MISSED_CALLS.trialDays} days.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <CTAButton href={CTA.primary.href} variant="primary" className="text-base px-8 py-4">
@@ -192,8 +192,11 @@ export default function AfterHoursAnsweringPage() {
           </ol>
           <p className="mt-10 text-sm text-grey max-w-2xl">
             Setup takes about 20 minutes. Call forwarding is set with your phone carrier: a
-            short code and the number to forward to. We do it with you, make a test call
-            together, and show you how to switch it back.
+            short code and the number to forward to.{" "}
+            <Link href="/forwarding" className="text-gold font-semibold hover:text-goldlight">
+              The codes are here
+            </Link>
+            , including how to switch it back. Prefer a hand? Book a consultation and we do it with you.
           </p>
         </div>
       </section>
@@ -251,10 +254,10 @@ export default function AfterHoursAnsweringPage() {
           <div className="max-w-2xl">
             <SectionLabel>Pricing</SectionLabel>
             <h2 className="text-2xl sm:text-3xl font-bold text-navy leading-tight mb-6">
-              {CATCH.name}: ${CATCH.monthly} a month.
+              {PLAN.name}: ${PLAN.monthly} a month.
             </h2>
             <ul className="space-y-3 mb-6">
-              {CATCH.features.map((f) => (
+              {PLAN.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-sm text-grey leading-relaxed">
                   <CheckCircle2 size={16} className="flex-shrink-0 mt-0.5 text-gold" />
                   {f}
@@ -262,10 +265,17 @@ export default function AfterHoursAnsweringPage() {
               ))}
               <li className="flex items-start gap-3 text-sm text-grey leading-relaxed">
                 <CheckCircle2 size={16} className="flex-shrink-0 mt-0.5 text-gold" />
-                {CATCH.includedMinutes} minutes of AI calls a month included
+                {PLAN.includedMinutes} minutes of AI calls a month included
               </li>
             </ul>
-            <p className="text-xs text-grey leading-relaxed mb-6">{PRICING_TERMS[0]}</p>
+            <p className="text-xs text-grey leading-relaxed mb-6">
+              {MISSED_CALLS.trialLine} {PRICING_TERMS[0]}
+            </p>
+            <div className="mb-6">
+              <CTAButton href={MISSED_CALLS.href} variant="primary">
+                {MISSED_CALLS.cta} →
+              </CTAButton>
+            </div>
             <Link href="/pricing" className="text-sm font-semibold text-gold hover:text-goldlight">
               See all plans →
             </Link>

@@ -20,18 +20,18 @@ import { DiagonalDivider } from "@/components/ui/DiagonalDivider";
 import { ParticleField } from "@/components/ui/ParticleField";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { PricingCard } from "@/components/ui/PricingCard";
-import { PRICING_TIERS, CTA } from "@/lib/constants";
+import { PRICING_TIERS, CTA, MISSED_CALLS } from "@/lib/constants";
 import { DemoLineSection } from "@/components/features/DemoLine";
 
 export const metadata: Metadata = {
   title: { absolute: "AI Receptionist & After-Hours Answering for Auto Shops" },
   description:
-    "An AI receptionist answers the calls your auto shop misses, on your current number, and emails you who called and why. $99/month, no setup fees.",
+    "An AI receptionist answers the calls your auto shop misses, on your current number, and emails you who called and why. $69/month, 14 days free.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Aureon Bridge | Never lose a missed call",
     description:
-      "An AI receptionist for independent auto repair shops. Answers the calls you can't, on your current number. $99/month.",
+      "An AI receptionist for independent auto repair shops. Answers the calls you can't, on your current number. $69/month, 14 days free.",
   },
 };
 
@@ -73,10 +73,10 @@ function HeroSection() {
             className="hero-anim text-base sm:text-lg text-goldlight font-medium tracking-wide mb-10 max-w-2xl"
             style={{ animationDelay: "100ms" }}
           >
-            Catch puts an AI receptionist on the shop number you already have.
-            When nobody can pick up, it answers, takes the customer&apos;s name,
-            number and what&apos;s wrong, and emails you the summary.
-            $99 a month.
+            Missed Calls puts an AI receptionist behind the shop number you already
+            have. When nobody can pick up, it answers, takes the customer&apos;s name,
+            number and what&apos;s wrong, and emails it to you.
+            ${MISSED_CALLS.monthly} a month, free for the first {MISSED_CALLS.trialDays} days.
           </p>
           <div
             className="hero-anim flex flex-wrap items-center gap-4 mb-10"
@@ -182,7 +182,7 @@ function HowItWorksSection() {
     {
       number: "03",
       title: "You get the summary",
-      body: "A summary and the full transcript land in your inbox after every AI call, and anyone waiting to hear back goes on your callback list.",
+      body: "Who called, their number and what they need land in your inbox after every AI call, and anyone waiting to hear back goes on your callback list.",
     },
     {
       number: "04",
@@ -252,21 +252,21 @@ function ServicesSection() {
       icon: <Phone size={22} />,
       title: "AI Phone Receptionist",
       body: "Answers the calls your shop misses, day or night, on the number you already have.",
-      plan: "Catch",
+      plan: "Missed Calls",
       soon: false,
     },
     {
       icon: <Mail size={22} />,
-      title: "Call Summaries & Transcripts",
+      title: "Messages by Email",
       body: "Who called, their number and what they need, in your inbox after every call.",
-      plan: "Catch",
+      plan: "Missed Calls",
       soon: false,
     },
     {
       icon: <ListChecks size={22} />,
       title: "Callback List",
       body: "Everyone waiting to hear back, in one list, so nobody slips through between jobs.",
-      plan: "Catch",
+      plan: "Missed Calls",
       soon: false,
     },
     {
@@ -405,7 +405,7 @@ function ProofSection() {
             </p>
             <p className="text-sm text-grey leading-relaxed">
               Our first auto repair client is an independent shop in Maryland. Its calls are answered by
-              the same AI receptionist you get on Catch, and we built the shop a
+              the same AI receptionist you get on Missed Calls, and we built the shop a
               website assistant that answers questions and books appointments,
               email follow-up and a dashboard that shows it all in one place.
             </p>
@@ -432,7 +432,7 @@ function PricingSection() {
           <SectionLabel>Pricing</SectionLabel>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
             <h2 className="text-3xl sm:text-4xl font-bold text-navy leading-tight max-w-xl">
-              $99 a month to stop losing calls.
+              ${MISSED_CALLS.monthly} a month to stop losing calls.
             </h2>
             <Link
               href="/pricing"
@@ -442,9 +442,10 @@ function PricingSection() {
             </Link>
           </div>
           <p className="text-grey text-base leading-relaxed mb-12 max-w-2xl">
-            Start with Catch at $99 a month. It answers the calls you miss, on
-            the number you already have. The bigger plans go on sale as each one
-            is ready. No setup fees, month-to-month.
+            Start with Missed Calls at ${MISSED_CALLS.monthly} a month, free for the first{" "}
+            {MISSED_CALLS.trialDays} days. It answers the calls you miss, on the number you
+            already have. The bigger plans go on sale as each one is ready. No setup fees,
+            month-to-month.
           </p>
         </FadeUp>
 
@@ -473,7 +474,7 @@ function FinalCTASection() {
           </h2>
           <p className="text-cream/70 text-base sm:text-lg leading-relaxed mb-10 max-w-xl mx-auto">
             Book a free 30-minute consultation. We&apos;ll look at how your shop
-            handles calls today and show you what Catch would pick up.
+            handles calls today and show you what Missed Calls would pick up.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <CTAButton href={CTA.primary.href} variant="primary" className="text-base px-8 py-4">
