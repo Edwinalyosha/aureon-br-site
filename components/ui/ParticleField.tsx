@@ -102,6 +102,9 @@ export function ParticleField({ id = "tsparticles" }: { id?: string }) {
   }, [cfg.interactive, mounted]);
 
   const options = useMemo(() => ({
+    // Default fullScreen drops a viewport-tall canvas into the page flow, then pins it fixed:
+    // Lighthouse scored that as CLS 1.0 on mobile. Off = the canvas fills the absolute wrapper.
+    fullScreen: { enable: false },
     background: { color: { value: "transparent" } },
     fpsLimit: 60,
     detectRetina: true,
